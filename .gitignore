@@ -49,3 +49,23 @@ qtcreator-*
 
 # Catkin custom files
 CATKIN_IGNORE
+
+# ROS / catkin build artifacts
+**/build/
+**/devel/
+**/install/
+**/.catkin_tools/
+
+# logs & runtime outputs
+**/log/
+**/.ros/
+**/rosbags/
+**/*.bag
+**/*.bag.active
+**/*.bag.orig
+
+# editor / OS
+**/.vscode/
+**/.idea/
+**/*~
+**/.DS_Store
