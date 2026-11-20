@@ -1,0 +1,21 @@
+# CUTE-Planner local height mapping (ROS 2 form of config/height_mapping_node.yaml; values unchanged).
+height_mapping_local:
+  ros__parameters:
+    node:
+      lidar_topic: "/velodyne_points"
+      rgbd_topic: "/sensor_processor/points"
+      pose_update_rate: 15.0
+      map_publish_rate: 15.0
+      remove_backward_points: true
+      debug_mode: false
+    frame_id:
+      robot: "base_link"
+      map: "odom"
+    height_mapper:
+      height_estimator: "KalmanFilter"   # unused key in CUTE (the loader reads estimator_type)
+      frame_id: "odom"
+      map_length_x: 20.0
+      map_length_y: 20.0
+      grid_resolution: 0.2
+      min_height_threshold: -3.0
+      max_height_threshold: 1.0
