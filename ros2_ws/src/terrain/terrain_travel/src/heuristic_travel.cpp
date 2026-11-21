@@ -12,6 +12,13 @@ class Heuristic_travel : public rclcpp::Node
 public:
   Heuristic_travel() : rclcpp::Node("heuristic_travel")
   {
+    // Cost thresholds and weights (defaults: CUTE's lunar values). cost = sum(weight * min(1, value / crit)).
+    s_crit_ = declare_parameter("slope_crit_deg", 20.0);
+    r_crit_ = declare_parameter("roughness_crit", 0.15);
+    h_crit_ = declare_parameter("step_crit", 0.2);
+    s_weight_ = declare_parameter("slope_weight", 0.5);
+    r_weight_ = declare_parameter("roughness_weight", 0.7);
+    h_weight_ = declare_parameter("step_weight", 0.25);
     // Subscribe to the local height map (CUTE: "/height_mapping/local/map").
     sub_ = create_subscription<grid_map_msgs::msg::GridMap>(
         "/height_mapping/local/map", 1, [this](grid_map_msgs::msg::GridMap::SharedPtr m) { mapCallback(*m); });
@@ -21,6 +28,7 @@ public:
 private:
   rclcpp::Subscription<grid_map_msgs::msg::GridMap>::SharedPtr sub_;
   rclcpp::Publisher<grid_map_msgs::msg::GridMap>::SharedPtr travel_pub;
+  double s_crit_, r_crit_, h_crit_, s_weight_, r_weight_, h_weight_;
 
   void mapCallback(const grid_map_msgs::msg::GridMap& msg)
   {
@@ -44,27 +52,8 @@ private:
     travel_map.add("traversability", std::numeric_limits<float>::quiet_NaN());
     travel_map.add("confidence", std::numeric_limits<float>::quiet_NaN());
 
-    // for moon
-    int s_crit = 20; //slope: degree => max값. 원래 30이었는데 20으로 낮춰줬음 30까지 주행 못하는 듯
-  
-    float r_crit = 0.15; //roughness
-    float h_crit = 0.2; // step height: meter
-
-    // for moon
-    float s_weight = 0.5;
-    float r_weight = 0.7; // 원래 0.25였는데 crater 환경이 rough하니까 바꿔주기..
-    float h_weight = 0.25;
-
-    // for mars
-    // int s_crit = 60; //slope: degree => max값. 원래 30이었는데 20으로 낮춰줬음 30까지 주행 못하는 듯
-
-    // float r_crit = 0.3; //roughness
-    // float h_crit = 0.4; // step height: meter
-
-    // // for moon
-    // float s_weight = 0.25;
-    // float r_weight = 0.5; // 원래 0.25였는데 crater 환경이 rough하니까 바꿔주기..
-    // float h_weight = 0.25;
+    const float s_crit = s_crit_, r_crit = r_crit_, h_crit = h_crit_;
+    const float s_weight = s_weight_, r_weight = r_weight_, h_weight = h_weight_;
 
     for (grid_map::GridMapIterator it(map); !it.isPastEnd(); ++it) {
       const auto& index = *it;
