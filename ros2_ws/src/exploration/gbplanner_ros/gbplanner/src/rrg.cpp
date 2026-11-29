@@ -1,3 +1,4 @@
+#include <algorithm>
 #include "gbplanner/rrg.h"
 
 #include <opencv2/highgui.hpp>
@@ -9333,19 +9334,31 @@ bool Rrg::cuteFootprintTraversable(double x, double y, double max_cost) {
 
 bool Rrg::cuteEdgeBlocked(const Eigen::Vector3d& p0, const Eigen::Vector3d& p1,
                           const Eigen::Vector3d& box_size) {
+  // Sweep the wheel footprint width (not the chassis box width) densely along the whole
+  // segment: the old 3-point check at p1 (centre, +-box_size.y/2 ~ 1 m) let edges pass
+  // 1.0-1.4 m from rocks, inside the 2.8 m Perseverance track.
   if (!traversability_map_ptr_) return false;
   grid_map::GridMap& m = *traversability_map_ptr_;
-  Eigen::Vector2d dir2d = (p1.head<2>() - p0.head<2>()).normalized();
-  Eigen::Vector2d n(-dir2d.y(), dir2d.x());
-  const double half_width = box_size.y() * 0.5;
-  const Eigen::Vector2d samples[3] = {p1.head<2>(), p1.head<2>() + n * half_width,
-                                      p1.head<2>() - n * half_width};
-  for (const auto& pt2 : samples) {
-    grid_map::Index idx;
-    grid_map::Position pos(pt2.x(), pt2.y());
-    if (m.getIndex(pos, idx) && m.isValid(idx, "traversability")) {
-      float trav = m.at("traversability", idx);
-      if (!std::isnan(trav) && trav > planning_params_.cute_edge_max_cost) return true;
+  const Eigen::Vector2d a = p0.head<2>(), b = p1.head<2>();
+  const double len = (b - a).norm();
+  if (len < 1e-6) return false;
+  const Eigen::Vector2d dir2d = (b - a) / len;
+  const Eigen::Vector2d n(-dir2d.y(), dir2d.x());
+  const double half_width =
+      std::max(planning_params_.cute_footprint_width, box_size.y()) * 0.5;
+  const double step = std::max(m.getResolution(), 0.1);
+  const int na = std::max(1, static_cast<int>(std::ceil(len / step)));
+  const int nw = static_cast<int>(std::ceil(half_width / step));
+  for (int i = 1; i <= na; ++i) {  // p0 was checked as the previous segment's end
+    const Eigen::Vector2d c = a + dir2d * (len * i / na);
+    for (int j = -nw; j <= nw; ++j) {
+      const Eigen::Vector2d pt2 = c + n * std::clamp(j * step, -half_width, half_width);
+      grid_map::Index idx;
+      grid_map::Position pos(pt2.x(), pt2.y());
+      if (m.getIndex(pos, idx) && m.isValid(idx, "traversability")) {
+        float trav = m.at("traversability", idx);
+        if (!std::isnan(trav) && trav > planning_params_.cute_edge_max_cost) return true;
+      }
     }
   }
   return false;
