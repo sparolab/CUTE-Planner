@@ -118,7 +118,7 @@ private:
     auto scan_processed = processScan<Laser>(scan_raw, lidar2base, base2map);
     if (!scan_processed) return;
     auto scan_rasterized = mapper_->heightMapping(scan_processed);
-    auto sensor2map = TransformOps::multiplyTransforms(lidar2base, base2map);
+    auto sensor2map = TransformOps::multiplyTransforms(base2map, lidar2base);  // map <- base <- lidar
     Eigen::Vector3f origin(sensor2map.transform.translation.x, sensor2map.transform.translation.y,
                            sensor2map.transform.translation.z);
     mapper_->raycasting(origin, scan_processed);
@@ -144,7 +144,7 @@ private:
     auto scan_processed = processScan<Color>(scan_raw, camera2base, base2map);
     if (!scan_processed) return;
     auto scan_rasterized = mapper_->heightMapping(scan_processed);
-    auto sensor2map = TransformOps::multiplyTransforms(camera2base, base2map);
+    auto sensor2map = TransformOps::multiplyTransforms(base2map, camera2base);  // map <- base <- camera
     Eigen::Vector3f origin(sensor2map.transform.translation.x, sensor2map.transform.translation.y,
                            sensor2map.transform.translation.z);
     mapper_->raycasting(origin, scan_processed);

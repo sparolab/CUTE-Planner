@@ -385,6 +385,18 @@ void Rrg::queryPtCallback(const geometry_msgs::msg::PoseStamped& pose)
   convert(pose.pose, query_vec_);
 }
 
+// edge_inclinations_ is sized num_vertices_max per graph reset, but vertex ids can pass it: with CUTE a vertex
+// whose travel-map confidence fails stays in the graph (with an id) without counting towards num_vertices_max.
+// Indexing past the end crashed gbplanner_node (SIGSEGV in expandGraph) on MARE; grow the table instead.
+void Rrg::setEdgeInclination(int a, int b, double inclination) {
+  const size_t n = static_cast<size_t>(std::max(a, b)) + 1;
+  if (edge_inclinations_.size() < n) edge_inclinations_.resize(n);
+  for (int v : {a, b})
+    if (edge_inclinations_[v].size() < n) edge_inclinations_[v].resize(n, 0.0);
+  edge_inclinations_[a][b] = inclination;
+  edge_inclinations_[b][a] = inclination;
+}
+
 bool Rrg::sampleVertex(Vertex& vertex) {
   StateVec state;
   bool hanging = false;
@@ -1326,10 +1338,7 @@ void Rrg::expandGraph(std::shared_ptr<GraphManager> graph_manager,
       }
       avg_inclination /= projected_edge.size();
 
-      edge_inclinations_[new_vertex_ptr->id][nearest_vertex->id] =
-          avg_inclination;
-      edge_inclinations_[nearest_vertex->id][new_vertex_ptr->id] =
-          avg_inclination;
+      setEdgeInclination(new_vertex_ptr->id, nearest_vertex->id, avg_inclination);
     }
 
     // Form more edges from neighbors if set RRG mode.
@@ -1422,10 +1431,8 @@ void Rrg::expandGraph(std::shared_ptr<GraphManager> graph_manager,
                   avg_inclination += inclination;
                 }
                 avg_inclination /= projected_edge.size();
-                edge_inclinations_[new_vertex_ptr->id]
-                                  [nearest_vertices[i]->id] = avg_inclination;
-                edge_inclinations_[nearest_vertices[i]->id]
-                                  [new_vertex_ptr->id] = avg_inclination;
+                setEdgeInclination(new_vertex_ptr->id, nearest_vertices[i]->id,
+                                   avg_inclination);
               }
               graph_manager->addEdge(new_vertex_ptr, nearest_vertices[i],
                                      d_norm);

@@ -107,7 +107,7 @@ private:
     auto scan_rasterized = mapper_->heightMapping(scan_preprocessed);
     publishCloud(pub_lidarscan_rasterized_, *scan_rasterized);
 
-    auto sensor2map = TransformOps::multiplyTransforms(lidar2base, base2map);
+    auto sensor2map = TransformOps::multiplyTransforms(base2map, lidar2base);  // map <- base <- lidar
     Eigen::Vector3f sensorOrigin3D(sensor2map.transform.translation.x, sensor2map.transform.translation.y,
                                    sensor2map.transform.translation.z);
     mapper_->raycasting(sensorOrigin3D, scan_preprocessed);

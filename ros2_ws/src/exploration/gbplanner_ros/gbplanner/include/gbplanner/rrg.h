@@ -484,6 +484,7 @@ class Rrg {
   std::shared_ptr<GraphManager> global_graph_;
   ShortestPathsReport global_graph_rep_;  // shortest path to root vertex
   std::vector<std::vector<double>> edge_inclinations_;
+  void setEdgeInclination(int a, int b, double inclination);
 
   StateVec query_vec_;
 
