@@ -14,6 +14,7 @@ apply() {   # apply REPO PATCH [DIR]: once (skip if already applied); DIR = the 
 apply thirdparty/gbplanner_ros "$PWD/patches/gbplanner_ros.patch" ros1   # sparolab/gbplanner_ros: ROS 1 tree in ros1/
 # not needed by CUTE (kindr also asks for CMake >= 3.28)
 for p in thirdparty/misc/catkin_boost_python_buildtool/catkin_boost_python_buildtool_test thirdparty/misc/kindr; do touch "$p/CATKIN_IGNORE"; done
+touch thirdparty/gbplanner_ros/ros2/CATKIN_IGNORE   # skip the ROS 2 tree (local: colcon honours CATKIN_IGNORE too)
 for p in thirdparty/gbplanner_ros/ros1/{ugv_simulator,planner_gazebo_sim,gbplanner_ui}; do
   if [ "${SIM:-1}" = 0 ]; then touch "$p/CATKIN_IGNORE"; else rm -f "$p/CATKIN_IGNORE"; fi
 done
