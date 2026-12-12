@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo_dark.svg" />
-    <img src="assets/logo_light.svg" alt="CUTE-Planner: Confidence-aware Uneven Terrain Exploration Planner" width="560" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo_dark.png" />
+    <img src="assets/logo_light.png" alt="CUTE-Planner: Confidence-aware Uneven Terrain Exploration Planner" width="560" />
   </picture>
   <br />
   <a href="https://github.com/sparolab/CUTE-Planner/tree/isparo-2025"><img src="https://img.shields.io/badge/-C++-blue?logo=cplusplus" /></a>
