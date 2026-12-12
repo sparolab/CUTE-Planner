@@ -158,5 +158,6 @@ CUTE-Planner builds on [GBPlanner](https://github.com/ntnu-arl/gbplanner_ros) (A
 
 ## Special Thanks
 
-- [Team-APRL](https://github.com/Team-APRL) for [MarsLab](https://github.com/kimhoyun-robotair/MarsLab), the Mars simulation used for our demos.
-- [Ikhyeon Cho](https://github.com/Ikhyeon-Cho) (Korea University) for height_mapping, on which CUTE-Planner's height mapping is built.
+- [Team APRL](https://aprl.dgist.ac.kr/) for [MarsLab](https://kimhoyun-robotair.github.io/MarsLab/), the Mars simulation used for our demos.
+- [RCI Lab](https://rcilab.khu.ac.kr/) for the Gazebo simulator.
+- [Ikhyeon Cho](https://ikhyeoncho.com/) for height_mapping, on which CUTE-Planner's height mapping is built.
