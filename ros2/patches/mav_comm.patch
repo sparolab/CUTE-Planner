@@ -1,0 +1,13 @@
+diff --git a/mav_msgs/CMakeLists.txt b/mav_msgs/CMakeLists.txt
+index 149dbbb..1dcc3cb 100644
+--- a/mav_msgs/CMakeLists.txt
++++ b/mav_msgs/CMakeLists.txt
+@@ -31,7 +31,7 @@ ament_export_dependencies(rosidl_default_runtime)
+ 
+ install(
+   DIRECTORY include/${PROJECT_NAME}/
+-  DESTINATION include/${PROJECT_NAME}
++  DESTINATION include/${PROJECT_NAME}/${PROJECT_NAME}  # rosidl exports include/<pkg>
+   FILES_MATCHING PATTERN "*.hpp"
+ )
+ 

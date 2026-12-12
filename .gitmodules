@@ -1,0 +1,93 @@
+[submodule "ros1/thirdparty/gbplanner_ros"]
+	path = ros1/thirdparty/gbplanner_ros
+	url = https://github.com/ntnu-arl/gbplanner_ros.git
+	branch = gbplanner3
+	ignore = dirty
+[submodule "ros1/thirdparty/pci_general"]
+	path = ros1/thirdparty/pci_general
+	url = https://github.com/ntnu-arl/pci_general.git
+	branch = gbplanner3
+[submodule "ros1/thirdparty/adaptive_obb_ros"]
+	path = ros1/thirdparty/adaptive_obb_ros
+	url = https://github.com/ntnu-arl/adaptive_obb_ros.git
+	branch = gbplanner3
+[submodule "ros1/thirdparty/voxblox"]
+	path = ros1/thirdparty/voxblox
+	url = https://github.com/ntnu-arl/voxblox.git
+	branch = feature/esdf_colorization
+[submodule "ros1/thirdparty/BehaviorTree.CPP"]
+	path = ros1/thirdparty/BehaviorTree.CPP
+	url = https://github.com/ntnu-arl/BehaviorTree.CPP.git
+	branch = catkin_support
+[submodule "ros1/thirdparty/misc/catkin_simple"]
+	path = ros1/thirdparty/misc/catkin_simple
+	url = https://github.com/catkin/catkin_simple.git
+	branch = master
+[submodule "ros1/thirdparty/misc/eigen_catkin"]
+	path = ros1/thirdparty/misc/eigen_catkin
+	url = https://github.com/ethz-asl/eigen_catkin.git
+	branch = master
+[submodule "ros1/thirdparty/misc/eigen_checks"]
+	path = ros1/thirdparty/misc/eigen_checks
+	url = https://github.com/ethz-asl/eigen_checks.git
+	branch = master
+[submodule "ros1/thirdparty/misc/gflags_catkin"]
+	path = ros1/thirdparty/misc/gflags_catkin
+	url = https://github.com/ethz-asl/gflags_catkin.git
+	branch = master
+[submodule "ros1/thirdparty/misc/glog_catkin"]
+	path = ros1/thirdparty/misc/glog_catkin
+	url = https://github.com/ethz-asl/glog_catkin.git
+	branch = master
+[submodule "ros1/thirdparty/misc/kindr"]
+	path = ros1/thirdparty/misc/kindr
+	url = https://github.com/ANYbotics/kindr.git
+	branch = master
+	ignore = dirty
+[submodule "ros1/thirdparty/misc/mav_comm"]
+	path = ros1/thirdparty/misc/mav_comm
+	url = https://github.com/ethz-asl/mav_comm.git
+	branch = master
+[submodule "ros1/thirdparty/misc/minkindr"]
+	path = ros1/thirdparty/misc/minkindr
+	url = https://github.com/ethz-asl/minkindr.git
+	branch = master
+[submodule "ros1/thirdparty/misc/minkindr_ros"]
+	path = ros1/thirdparty/misc/minkindr_ros
+	url = https://github.com/ethz-asl/minkindr_ros.git
+	branch = master
+[submodule "ros1/thirdparty/misc/numpy_eigen"]
+	path = ros1/thirdparty/misc/numpy_eigen
+	url = https://github.com/ethz-asl/numpy_eigen.git
+	branch = master
+[submodule "ros1/thirdparty/misc/catkin_boost_python_buildtool"]
+	path = ros1/thirdparty/misc/catkin_boost_python_buildtool
+	url = https://github.com/ethz-asl/catkin_boost_python_buildtool.git
+	branch = master
+	ignore = dirty
+[submodule "ros1/thirdparty/misc/protobuf_catkin"]
+	path = ros1/thirdparty/misc/protobuf_catkin
+	url = https://github.com/ethz-asl/protobuf_catkin.git
+	branch = master
+[submodule "ros2/thirdparty/gbplanner_ros"]
+	path = ros2/thirdparty/gbplanner_ros
+	url = https://github.com/hogyun2/gbplanner_ros.git
+	branch = ros2-jazzy
+	ignore = dirty
+[submodule "ros2/thirdparty/pci_general"]
+	path = ros2/thirdparty/pci_general
+	url = https://github.com/hogyun2/pci_general.git
+	branch = ros2-jazzy
+[submodule "ros2/thirdparty/adaptive_obb_ros"]
+	path = ros2/thirdparty/adaptive_obb_ros
+	url = https://github.com/hogyun2/adaptive_obb_ros.git
+	branch = ros2-jazzy
+[submodule "ros2/thirdparty/voxblox"]
+	path = ros2/thirdparty/voxblox
+	url = https://github.com/hogyun2/voxblox.git
+	branch = ros2-jazzy
+[submodule "ros2/thirdparty/mav_comm"]
+	path = ros2/thirdparty/mav_comm
+	url = https://github.com/ethz-asl/mav_comm.git
+	branch = ros2
+	ignore = dirty

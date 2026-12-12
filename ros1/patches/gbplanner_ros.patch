@@ -1,0 +1,1000 @@
+diff --git a/gbplanner/config/ugv/cute_smb/gbplanner_config.yaml b/gbplanner/config/ugv/cute_smb/gbplanner_config.yaml
+new file mode 100644
+index 0000000..523e9e5
+--- /dev/null
++++ b/gbplanner/config/ugv/cute_smb/gbplanner_config.yaml
+@@ -0,0 +1,229 @@
++# CUTE-Planner on gbplanner3 (SMB). gbplanner3 ground config (ugv/gzc/urban_exploration) with every
++# value from the original CUTE config (gbplanner2_ws/.../config/smb/gbplanner_config.yaml, main 14a31ee)
++# taking precedence, plus the PlanningParams/cute_* switches (CUTE's hard-coded values).
++RobotParams:
++  type: kGroundRobot
++  size: [0.8, 0.8, 0.2]
++  size_extension_min: [0.0, 0.0, 0.0]
++  size_extension: [0.2, 0.2, 0.2]
++  center_offset: [0.0, 0.0, 0.0]
++  relax_ratio: 0.5
++  bound_mode: kExtendedBound
++  safety_extension: [2.0, 3.0, 0.2]
++SensorParams:
++  sensor_list: [VLP16]
++  OS064:
++    type: kLidar
++    max_range: 20
++    center_offset: [0.0, 0.0, 0.0]
++    rotations: [0.0, 0.0, 0.0]
++    fov: [rad(2*pi), rad(90*pi/180)]
++    resolution: [rad(10.0*pi/180), rad(10.0*pi/180)]
++    frontier_percentage_threshold: 0.05
++  CamF:
++    type: kLidar
++    max_range: 3.5
++    center_offset: [0.0, 0.0, 0.0]
++    rotations: [0.0, 0.0, 0.0]
++    fov: [rad(100*pi/180), rad(60*pi/180)]
++    resolution: [rad(4.0*pi/180), rad(4.0*pi/180)]
++    frontier_percentage_threshold: 0.01
++  Cam:
++    type: kLidar
++    CameraType: kRotating
++    rot_lims: [rad(-80*pi/180.0), rad(80*pi/180.0)]
++    max_range: 2.0
++    min_range: 0.25
++    center_offset: [0.0, 0.0, 0.0]
++    rotations: [0.0, 0.0, 0.0]
++    fov: [rad(80*pi/180.0), rad(60*pi/180.0)]
++    resolution: [rad(5.0*pi/180), rad(5.0*pi/180)]
++    frontier_percentage_threshold: 0.06
++  CamExp:
++    type: kLidar
++    CameraType: kRotating
++    rot_lims: [-1.57, 1.57]
++    max_range: 5.0
++    min_range: 0.25
++    center_offset: [0.0, 0.0, 0.0]
++    rotations: [0.0, 0.0, 0.0]
++    fov: [rad(84*pi/180.0), rad(64*pi/180.0)]
++    resolution: [rad(7.0*pi/180), rad(7.0*pi/180)]
++    frontier_percentage_threshold: 0.06
++  VLP16:
++    type: kLidar
++    max_range: 20.0
++    center_offset: [0.0, 0.0, 0.0]
++    rotations: [0.0, 0.0, 0.0]
++    fov: [rad(2.0*pi), rad(pi/6)]
++    resolution: [rad(5.0*pi/180), rad(5.0*pi/180)]
++    frontier_percentage_threshold: 0.05
++CameraAnnotationParams:
++  sensor_list: [Cam]
++  Cam:
++    type: kLidar
++    rot_lims: [-1.55, 1.55]
++    max_range: 2.0
++    center_offset: [0.0, 0.0, 0.0]
++    rotations: [0.0, 0.0, 0.0]
++    fov: [rad(84*pi/180.0), rad(64*pi/180.0)]
++    resolution: [rad(2.0*pi/180), rad(2.0*pi/180)]
++    frontier_percentage_threshold: 0.01
++BoundedSpaceParams:
++  Global:
++    type: kCuboid
++    min_val: [-1000.0, -1000.0, -30.0]
++    max_val: [1000.0, 1000.0, 30.0]
++  Local:
++    type: kCuboid
++    min_val: [-20.0, -20.0, -3.0]
++    max_val: [20.0, 20.0, 3.0]
++    min_extension: [-20.0, -20.0, -20.0]
++    max_extension: [20.0, 20.0, 20.0]
++  LocalSearch:
++    type: kCuboid
++    min_val: [-50.0, -50.0, -10.0]
++    max_val: [50.0, 50.0, 10.0]
++  LocalAdaptiveExp:
++    type: kCuboid
++    min_val: [-20.0, -20.0, -3.0]
++    max_val: [20.0, 20.0, 3.0]
++NoGainZones:
++  g1:
++    type: kCuboid
++    min_val: [-50.0, -50.0, -20.0]
++    max_val: [2.0, 50.0, 20.0]
++RandomSamplerParams:
++  SamplerForExploration:
++    X: {pdf_type: kUniform, sample_mode: kLocal}
++    Y: {pdf_type: kUniform, sample_mode: kLocal}
++    Z: {pdf_type: kUniform, sample_mode: kLocal, const_val: 0.0}
++    Heading: {pdf_type: kUniform, sample_mode: kManual, min_val: rad(-pi), max_val: rad(pi)}
++    Pitch: {pdf_type: kConst, sample_mode: kManual, const_val: 0.0}
++  SamplerForSearching:
++    X: {pdf_type: kUniform, sample_mode: kLocal}
++    Y: {pdf_type: kUniform, sample_mode: kLocal}
++    Z: {pdf_type: kUniform, sample_mode: kLocal, const_val: 0.0}
++    Heading: {pdf_type: kUniform, sample_mode: kManual, min_val: rad(-pi), max_val: rad(pi)}
++    Pitch: {pdf_type: kConst, sample_mode: kManual, const_val: 0.0}
++  SamplerForAdaptiveExp:
++    X: {pdf_type: kUniform, sample_mode: kLocal}
++    Y: {pdf_type: kUniform, sample_mode: kLocal}
++    Z: {pdf_type: kUniform, sample_mode: kLocal, const_val: 0.0}
++    Heading: {pdf_type: kUniform, sample_mode: kManual, min_val: rad(-pi), max_val: rad(pi)}
++    Pitch: {pdf_type: kConst, sample_mode: kManual, const_val: 0.0}
++PlanningParams:
++  type: kAdaptiveExploration
++  rr_mode: kGraph
++  graph_building_mode: kBasic
++  exp_sensor_list: [VLP16]
++  inspection_sensor_list: [Cam]
++  v_max: 1.0
++  v_homing_max: 0.9
++  yaw_rate_max: 0.9
++  yaw_tangent_correction: true
++  edge_length_min: 0.3
++  edge_length_max: 5.0
++  edge_overshoot: 0.0
++  num_vertices_max: 500
++  num_edges_max: 5000
++  num_loops_cutoff: 500
++  num_loops_max: 20000
++  nearest_range: 2.5
++  nearest_range_min: 0.3
++  nearest_range_max: 5.0
++  use_current_state: true
++  use_ray_model_for_volumetric_gain: true
++  exp_gain_voxel_size: 0.8
++  path_length_penalty: 0.01
++  path_direction_penalty: 0.5
++  allow_sudden_dir_change: true
++  occupied_voxel_gain: 0.0
++  free_voxel_gain: 0.0
++  unknown_voxel_gain: 60.0
++  global_graph_odom_dist: 1.0
++  select_closest_frontier: true
++  traverse_length_max: 6.0
++  traverse_time_max: 40.0
++  path_safety_enhance_enable: true
++  augment_free_voxels_time: 1
++  free_frustum_before_planning: false
++  freespace_cloud_enable: false
++  leafs_only_for_volumetric_gain: true
++  cluster_vertices_for_gain: true
++  clustering_radius: 0.5
++  path_interpolation_distance: 0.5
++  max_ground_height: 0.6
++  robot_height: 0.5
++  max_inclination: rad(25.0*pi/180)
++  time_budget_limit: 2400
++  auto_homing_enable: true
++  go_home_if_fully_explored: true
++  nonuniform_ray_cast: true
++  ray_cast_step_size_multiplier: 1.0
++  use_camera_gain: false
++  annotate_map_with_camera: true
++  inspection_planning: false
++  keep_leaf_yaw_only: true
++  enable_opening_traversal: false
++  opening_alignment_z_offset: 0.0
++  only_opening_traversal: false
++  auto_opening_path_approval: true
++  max_opening_height: 20.0
++  box_check_method: 0
++  line_check_method: 1
++  add_only_frontiers_to_global_graph: true
++  min_coverage_percentage: 0.9
++  inspection_xy_spacing: 1.0
++  inspection_z_spacing: 0.5
++  inspection_thr_esdf_dist: 0.75
++  inspection_target_viewing_range: 1.5
++  inspection_graph_vertices: 500
++  max_inspection_vertices: 100
++  max_surface_distance: 1.5
++  limit_vertices_to_surface: false
++  min_occ_surface: 0.0
++  local_navigation_reaching_radius: 2.0
++  max_exploration_iterations: 5
++  exploration_only: false
++  compartment_centers: [0.0, -5.0, 2.0]
++  compartment_dimensions:
++    type: kCuboid
++    min_val: [-7.0, -7.0, -2.5]
++    max_val: [7.0, 7.0, 2.5]
++  geofence_checking_enable: false
++  bound_mode: kExtendedBound
++  no_gain_zones_list: ['']
++  hanging_vertex_penalty: 5.0
++  interpolate_projection_distance: false
++  auto_global_planner_enable: true
++  relaxed_corridor_multiplier: 1.5
++  homing_backward: false
++  global_frame_id: world
++  global_path_inclination_check: true
++  cute_enable: true
++  cute_travel_map_topic: /travel_map
++  cute_sample_max_cost: 0.4
++  cute_sample_max_cost_adaptive: 0.3
++  cute_visit_alpha: 0.2
++  cute_visit_alpha_adaptive: 0.4
++  cute_edge_max_cost: 0.3
++  cute_footprint_length: 0.605
++  cute_footprint_width: 0.41
++  cute_conf_threshold: 0.8
++  cute_conf_beta: 20.0
++  cute_visit_period: 30.0
++  cute_visit_radius_local: 3.0
++  cute_visit_radius_global: 10.0
++AdaptiveObbParams: {type: kPca, local_pointcloud_range: 50.0, bounding_box_size_max: 35}
++GeofenceParams:
++  AreaList: [GLeft, GBack, GRight]
++  GBack:
++    center: [-3.0, 0.0, 0.0]
++    size: [2.0, 6.0, 0.0]
++  GLeft:
++    center: [0.0, 4.0, 0.0]
++    size: [6.0, 2.0, 0.0]
++  GRight:
++    center: [0.0, -4.0, 0.0]
++    size: [6.0, 2.0, 0.0]
+diff --git a/gbplanner/config/ugv/cute_smb/main_tree.xml b/gbplanner/config/ugv/cute_smb/main_tree.xml
+new file mode 100644
+index 0000000..e5e1bd0
+--- /dev/null
++++ b/gbplanner/config/ugv/cute_smb/main_tree.xml
+@@ -0,0 +1,21 @@
++<root BTCPP_format="4">
++  <include path="../../bt_xml/lge_insp.xml" />
++  <include path="../../bt_xml/le_insp_opening.xml" />
++  <include path="../../bt_xml/le_opening.xml" />
++  <include path="../../bt_xml/lge_homing.xml" />
++  <include path="../../bt_xml/active_homing.xml" />
++  <include path="../../bt_xml/lnav.xml" />
++  <include path="../../bt_xml/lge_homing_lnav.xml" />
++  <BehaviorTree ID="MainTree">
++    <Sequence>
++      <ReactiveFallback>
++        <HomingCheck/>
++        <Sequence>
++          <SubTree ID="lge_homing_lnav"/>
++          <AlwaysFailure/>
++        </Sequence>
++      </ReactiveFallback>
++      <SubTree ID="acthoming"/>
++    </Sequence>
++  </BehaviorTree>
++</root>
+\ No newline at end of file
+diff --git a/gbplanner/config/ugv/cute_smb/planner_control_interface_sim_config.yaml b/gbplanner/config/ugv/cute_smb/planner_control_interface_sim_config.yaml
+new file mode 100644
+index 0000000..c45ad4e
+--- /dev/null
++++ b/gbplanner/config/ugv/cute_smb/planner_control_interface_sim_config.yaml
+@@ -0,0 +1,19 @@
++run_mode: kSim
++trigger_mode: kManual
++robot_type: kGround
++output_type: kAction
++init_motion_enable: false
++planner_trigger_lead_time: 0.0
++smooth_heading_enable: true
++init_motion:
++  z_takeoff: 2.5
++  z_drop: 1.7
++  x_forward: 3.0
++
++# Group related parameters to be shared between nodes.
++RobotDynamics:
++  v_max: 1.0
++  v_init_max: 0.3
++  v_homing_max: 0.3
++  yaw_rate_max: 0.5
++  dt: 0.05
+diff --git a/gbplanner/config/ugv/cute_smb/voxblox_sim_config.yaml b/gbplanner/config/ugv/cute_smb/voxblox_sim_config.yaml
+new file mode 100644
+index 0000000..aba6e55
+--- /dev/null
++++ b/gbplanner/config/ugv/cute_smb/voxblox_sim_config.yaml
+@@ -0,0 +1,62 @@
++world_frame: world
++use_tf_transforms: True
++use_freespace_pointcloud: True
++tsdf_voxels_per_side: 16
++tsdf_voxel_size: 0.20
++max_ray_length_m: 50.0
++truncation_distance: 0.6 #1.0
++voxel_carving_enabled: True
++use_sparsity_compensation_factor: True
++sparsity_compensation_factor: 100.0 #10.0
++color_mode: "colors"
++verbose: False
++update_mesh_every_n_sec: 0.5
++mesh_min_weight: 1e-4
++slice_level: 1.0
++method: "fast"
++integration_order_mode: "sorted"
++max_consecutive_ray_collisions: 0
++publish_slices: False
++publish_pointclouds: True
++allow_clear: True
++pointcloud_queue_size: 1000
++min_time_between_msgs_sec: 0.0
++#max_block_distance_from_body: FLT_MAX
++publish_tsdf_info: False
++publish_slices: False
++publish_traversable: True ###False
++traversability_radius: 0.4 #0.4 ###1.5
++enable_icp: False
++icp_refine_roll_pitch: False
++accumulate_icp_corrections: True
++timestamp_tolerance_sec: 0.001 #0.001
++publish_tsdf_map: True ###False
++publish_esdf_map: True ###False
++
++# ESDF #
++esdf_max_distance_m: 2.0
++clear_sphere_for_planning: False
++clear_sphere_radius: 0.8
++
++# OVERLAP BETWEEN VERSIONS #
++use_const_weight: False
++use_weight_dropoff: True
++use_symmetric_weight_drop_off: False
++
++### NEW SETTINGS FOR BRANCH feature/new_abort_criterion_for_fast_integrator ###
++max_weight: 200 #20-200
++clearing_ray_weight_factor: 0.01 #ANYmal: 0.01 #Flyab: 0.05 #0.05-1.0
++weight_ray_by_range: False
++min_ray_length_m: 0.5 #1.0
++occupancy_min_distance_voxel_size_factor: 1.0
++### THESE ARE OUT ###
++# use_sparsity_compensation_factor
++# sparsity_compensation_factor
++
++# !!! NOT IMPLEMENTED FOR VOXBLOX !!!
++# Augmentation
++#augment_free_frustum_enabled: true
++#free_frustum_skip: 10
++#free_frustum_range: 15.0
++#free_frustum_fov: [rad(2*pi), rad(pi/6)]
++#free_frustum_resolution: [rad(1.0*pi/180) rad(1.0*pi/180)]
+\ No newline at end of file
+diff --git a/gbplanner/include/gbplanner/rrg.h b/gbplanner/include/gbplanner/rrg.h
+index 70f37b6..21fb98c 100644
+--- a/gbplanner/include/gbplanner/rrg.h
++++ b/gbplanner/include/gbplanner/rrg.h
+@@ -54,6 +54,7 @@
+ #include "planner_msgs/planner_opening_approval.h"
+ #include "planner_msgs/planner_set_planning_mode.h"
+ 
++#include <random>
+ #include <grid_map_ros/grid_map_ros.hpp>
+ #include <grid_map_msgs/GridMap.h>
+ #include <grid_map_ros/GridMapRosConverter.hpp>
+@@ -193,6 +194,17 @@ class Rrg {
+   // Evaluate gains of all vertices and find the best path.
+   GraphStatus evaluateGraph();
+ 
++  // CUTE-Planner (enabled by PlanningParams/cute_enable).
++  std::shared_ptr<GraphManager> getLocalGraph() { return local_graph_; }
++  std::shared_ptr<GraphManager> getGlobalGraph() { return global_graph_; }
++  // Visit counting from odometry, every cute_visit_period seconds.
++  void cuteOdometryUpdate(const StateVec& state);
++  // Traversability-only path penalty (kept from CUTE; not used in the path score there either).
++  double computePathPenalty(std::vector<Vertex*> path);
++  // Exploratory gain multiplier from low-confidence vertices on the path.
++  double computeConfidenceGain(const std::vector<Vertex*> path, float threshold = 0.8f);
++  bool cuteEnabled() const { return planning_params_.cute_enable; }
++
+   // Evaluate path for local navigation
+   LocalPlannerStatus evaluateLocalNavigationPath();
+ 
+@@ -439,6 +451,28 @@ class Rrg {
+   void queryPtCallback(const geometry_msgs::PoseStamped& pose);
+   void camPitchCallback(const sensor_msgs::JointState &state);
+   void eleMapCallback(const grid_map_msgs::GridMap& msg);
++  void traversabilityCallback(const grid_map_msgs::GridMap& msg);
++  // CUTE: true if the footprint circle around (x, y) is mapped and every cell cost <= max_cost.
++  bool cuteFootprintTraversable(double x, double y, double max_cost);
++  // CUTE: probabilistic rejection of samples near often-visited global vertices.
++  bool cuteRejectByVisits(StateVec& state, double alpha);
++  // CUTE: centre and +-half box width along the edge must not exceed cute_edge_max_cost.
++  bool cuteEdgeBlocked(const Eigen::Vector3d& p0, const Eigen::Vector3d& p1, const Eigen::Vector3d& box_size);
++  // CUTE: raise the vertex confidence from the confidence layer; false if the layer has no value there.
++  bool cuteUpdateVertexConfidence(std::shared_ptr<GraphManager> graph_manager, Vertex* v);
++
++  ros::Subscriber traversability_map_sub_;
++  grid_map::GridMap traversability_map_;
++  grid_map::GridMap* traversability_map_ptr_ = nullptr;
++  ros::Time cute_last_visit_update_;
++  std::mt19937 rng_{std::random_device{}()};
++  std::uniform_real_distribution<double> uni01_{0.0, 1.0};
++  // URDF-derived wheel layout used by computePathPenalty (CUTE's SMB values).
++  static constexpr double chassisWidth = 0.410;
++  static constexpr double wheelClearance = 0.02;
++  static constexpr double wheelWidth = 0.05;
++  static constexpr double frontWheelX = 0.3025;
++  static constexpr double backWheelX = -0.3025;
+ 
+   void openingDetectionCallback(const planner_msgs::MultipleOpeningDetections &detections);
+ 
+@@ -449,6 +483,7 @@ class Rrg {
+   std::shared_ptr<GraphManager> global_graph_;
+   ShortestPathsReport global_graph_rep_;  // shortest path to root vertex
+   std::vector<std::vector<double>> edge_inclinations_;
++  void setEdgeInclination(int a, int b, double inclination);
+ 
+   StateVec query_vec_;
+ 
+diff --git a/gbplanner/src/gbplanner.cpp b/gbplanner/src/gbplanner.cpp
+index 8dee24d..598ea48 100644
+--- a/gbplanner/src/gbplanner.cpp
++++ b/gbplanner/src/gbplanner.cpp
+@@ -1258,6 +1258,8 @@ void Gbplanner::odometryCallback(const nav_msgs::Odometry& odo) {
+   state[3] = tf::getYaw(odo.pose.pose.orientation);
+   rrg_->setState(state);
+   current_state_ = state;
++  // CUTE-Planner: count visits near the robot (no-op unless cute_enable).
++  rrg_->cuteOdometryUpdate(state);
+ }
+ 
+ void Gbplanner::robotStatusCallback(const planner_msgs::RobotStatus& status) {
+diff --git a/gbplanner/src/rrg.cpp b/gbplanner/src/rrg.cpp
+index 07c04e8..ff94b03 100644
+--- a/gbplanner/src/rrg.cpp
++++ b/gbplanner/src/rrg.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include "gbplanner/rrg.h"
+ 
+ #include <opencv2/highgui.hpp>
+@@ -383,6 +384,18 @@ void Rrg::queryPtCallback(const geometry_msgs::PoseStamped& pose)
+   convert(pose.pose, query_vec_);
+ }
+ 
++// edge_inclinations_ is sized num_vertices_max per graph reset, but vertex ids can pass it: with CUTE a vertex
++// whose travel-map confidence fails stays in the graph (with an id) without counting towards num_vertices_max.
++// Indexing past the end crashed gbplanner_node (SIGSEGV in expandGraph) on MARE; grow the table instead.
++void Rrg::setEdgeInclination(int a, int b, double inclination) {
++  const size_t n = static_cast<size_t>(std::max(a, b)) + 1;
++  if (edge_inclinations_.size() < n) edge_inclinations_.resize(n);
++  for (int v : {a, b})
++    if (edge_inclinations_[v].size() < n) edge_inclinations_[v].resize(n, 0.0);
++  edge_inclinations_[a][b] = inclination;
++  edge_inclinations_[b][a] = inclination;
++}
++
+ bool Rrg::sampleVertex(Vertex& vertex) {
+   StateVec state;
+   bool hanging = false;
+@@ -399,7 +412,11 @@ bool Rrg::sampleVertex(Vertex& vertex) {
+     // Very fast check if the sampled point is inside the planning space.
+     // This helps eliminate quickly points outside the sampling space.
+     Eigen::Vector3d sample = state.head(3);
+-    if (!reduced_global_space.isInsideSpace(sample)) continue;
++    if (planning_params_.cute_enable) {
++      // CUTE: visit-count rejection and footprint traversability replace the space check.
++      if (cuteRejectByVisits(state, planning_params_.cute_visit_alpha)) continue;
++      if (!cuteFootprintTraversable(state[0], state[1], planning_params_.cute_sample_max_cost)) continue;
++    } else if (!reduced_global_space.isInsideSpace(sample)) continue;
+ 
+     // Check if in geofence areas.
+     if ((planning_params_.geofence_checking_enable) &&
+@@ -460,7 +477,10 @@ bool Rrg::sampleVertex(RandomSampler& random_sampler, StateVec& root_state,
+     hanging = false;
+     random_sampler.generate(root_state, state);
+     Eigen::Vector3d sample = state.head(3);
+-    if (!reduced_global_space.isInsideSpace(sample)) continue;
++    if (planning_params_.cute_enable) {
++      if (cuteRejectByVisits(state, planning_params_.cute_visit_alpha_adaptive)) continue;
++      if (!cuteFootprintTraversable(state[0], state[1], planning_params_.cute_sample_max_cost_adaptive)) continue;
++    } else if (!reduced_global_space.isInsideSpace(sample)) continue;
+ 
+     if (robot_params_.type == RobotType::kGroundRobot) {
+       Eigen::Vector3d sample;
+@@ -478,12 +498,12 @@ bool Rrg::sampleVertex(RandomSampler& random_sampler, StateVec& root_state,
+       state[1] = sample[1];
+       state[2] = sample[2];
+     }
+-    // Check if surrounding area is free.
++    // Check if surrounding area is free (CUTE: unknown voxels allowed here).
+     if (VoxelStatus::kFree ==
+         map_manager_->getBoxStatus(
+             Eigen::Vector3d(state[0], state[1], state[2]) +
+                 robot_params_.center_offset,
+-            robot_box_size_, true)) {
++            robot_box_size_, !planning_params_.cute_enable)) {
+       random_sampler.pushSample(state, true);  // for debug purpose.
+       found = true;
+     } else {
+@@ -736,6 +756,9 @@ ProjectedEdgeStatus Rrg::getProjectedEdgeStatus(
+     } else if (vs == VoxelStatus::kOccupied) {
+       return ProjectedEdgeStatus::kOccipied;
+     }
++    if (planning_params_.cute_enable &&
++        cuteEdgeBlocked(projected_edge[i - 1], projected_edge[i], box_size))
++      return ProjectedEdgeStatus::kOccipied;
+   }
+ 
+   // Edge is admissible
+@@ -884,8 +907,9 @@ ProjectedEdgeStatus Rrg::getProjectedEdgeStatusEleMap(
+   points_to_check.push_back(end_pt);
+ 
+   // Collision check
+-  for(auto pt : points_to_check)
++  for (size_t k = 0; k < points_to_check.size(); ++k)
+   {
++    const Eigen::Vector3d& pt = points_to_check[k];
+     VoxelStatus vs = map_manager_->getBoxStatus(pt + robot_params_.center_offset, box_size, stop_at_unknown_voxel);
+     if (vs == VoxelStatus::kOccupied) {
+       admissible = false;
+@@ -894,6 +918,12 @@ ProjectedEdgeStatus Rrg::getProjectedEdgeStatusEleMap(
+       admissible = false;
+       return ProjectedEdgeStatus::kUnk;
+     }
++    // CUTE: traversability along the edge (centre and +-half box width).
++    if (planning_params_.cute_enable && k > 0 &&
++        cuteEdgeBlocked(points_to_check[k - 1], pt, box_size)) {
++      admissible = false;
++      return ProjectedEdgeStatus::kOccipied;
++    }
+   }
+ 
+   // Edge is admissible
+@@ -1289,6 +1319,10 @@ void Rrg::expandGraph(std::shared_ptr<GraphManager> graph_manager,
+     rep.vertex_added = new_vertex_ptr;
+     graph_manager->addEdge(new_vertex_ptr, nearest_vertex, direction_norm);
+     ++rep.num_edges_added;
++    // CUTE: confidence from the travel map; like CUTE, stop here (no extra RRG edges) without a value.
++    if (planning_params_.cute_enable &&
++        !cuteUpdateVertexConfidence(graph_manager, new_vertex_ptr))
++      return;
+     if (local_exploration_ongoing_) {
+       double max_inclination = 0.0;
+       double avg_inclination = 0.0;
+@@ -1303,10 +1337,7 @@ void Rrg::expandGraph(std::shared_ptr<GraphManager> graph_manager,
+       }
+       avg_inclination /= projected_edge.size();
+ 
+-      edge_inclinations_[new_vertex_ptr->id][nearest_vertex->id] =
+-          avg_inclination;
+-      edge_inclinations_[nearest_vertex->id][new_vertex_ptr->id] =
+-          avg_inclination;
++      setEdgeInclination(new_vertex_ptr->id, nearest_vertex->id, avg_inclination);
+     }
+ 
+     // Form more edges from neighbors if set RRG mode.
+@@ -1399,10 +1430,8 @@ void Rrg::expandGraph(std::shared_ptr<GraphManager> graph_manager,
+                   avg_inclination += inclination;
+                 }
+                 avg_inclination /= projected_edge.size();
+-                edge_inclinations_[new_vertex_ptr->id]
+-                                  [nearest_vertices[i]->id] = avg_inclination;
+-                edge_inclinations_[nearest_vertices[i]->id]
+-                                  [new_vertex_ptr->id] = avg_inclination;
++                setEdgeInclination(new_vertex_ptr->id, nearest_vertices[i]->id,
++                                   avg_inclination);
+               }
+               graph_manager->addEdge(new_vertex_ptr, nearest_vertices[i],
+                                      d_norm);
+@@ -2067,7 +2096,8 @@ Rrg::GraphStatus Rrg::buildGraph() {
+       num_edges += rep.num_edges_added;
+     }
+ 
+-    if ((loop_count >= planning_params_.num_loops_cutoff) &&
++    if (!planning_params_.cute_enable &&
++        (loop_count >= planning_params_.num_loops_cutoff) &&
+         (local_graph_->getNumVertices() <= 1)) {
+       break;
+     }
+@@ -2499,6 +2529,8 @@ Rrg::GraphStatus Rrg::evaluateGraph() {
+           Trajectory::computeDistanceBetweenTrajectoryAndDirection(
+               path_list, exploring_direction_, 0.2, true);
+       path_gain *= exp(-lambda2 * fw_ratio);
++      if (planning_params_.cute_enable)
++        path_gain *= computeConfidenceGain(path, planning_params_.cute_conf_threshold);
+ 
+       if (path_gain > best_gain) {
+         best_gain = path_gain;
+@@ -3788,6 +3820,9 @@ bool Rrg::loadParams(bool shared_params) {
+   // All other relevant const values should be initialized in this call
+   // after loading parameters for all fields.
+   initializeParams();
++  if (planning_params_.cute_enable && traversability_map_sub_.getTopic().empty())
++    traversability_map_sub_ = nh_.subscribe(planning_params_.cute_travel_map_topic, 1,
++                                            &Rrg::traversabilityCallback, this);
+   return true;
+ }
+ 
+@@ -5211,7 +5246,27 @@ std::vector<geometry_msgs::Pose> Rrg::getBestPath(std::string tgt_frame,
+     }
+   }
+   // Decide if need to go home.
+-  if (planning_params_.auto_homing_enable) {
++  if (planning_params_.auto_homing_enable && planning_params_.cute_enable) {
++    // CUTE: once the time budget is used up, return home right away (no battery or
++    // time-to-home estimate, no interpolation).
++    status = planner_msgs::planner_srv::Response::kHoming;
++    std::vector<geometry_msgs::Pose> homing_path;
++    if (rostime_start_.toSec() == 0.0) rostime_start_ = ros::Time::now();
++    double time_elapsed = (ros::Time::now() - rostime_start_).toSec();
++    if (time_elapsed >= planning_params_.time_budget_limit) {
++      ROS_WARN_COND(global_verbosity >= Verbosity::PLANNER_STATUS,
++                    "TIME-BUDGET LIMIT REACHED -> HOMING ENGAGED.");
++      Vertex* root_vertex = local_graph_->getVertex(0);
++      homing_path = searchHomingPath(tgt_frame, root_vertex->state);
++      if (planning_params_.path_safety_enhance_enable) {
++        std::vector<geometry_msgs::Pose> mod_path;
++        if (improveFreePath(homing_path, mod_path, true)) homing_path = mod_path;
++      }
++      return homing_path;
++    } else {
++      ROS_WARN_COND(global_verbosity >= Verbosity::WARN, "Can not find a path to return home from here.");
++    }
++  } else if (planning_params_.auto_homing_enable) {
+     status = planner_msgs::planner_srv::Response::kHoming;
+     std::vector<geometry_msgs::Pose> homing_path;
+     double time_elapsed = 0.0;
+@@ -9220,6 +9275,183 @@ bool Rrg::removeGeofenceCallback(planner_msgs::planner_set_planning_mode::Reques
+   return true;
+ }
+ 
++// ---------------------------------------------------------------------------
++// CUTE-Planner (sparolab/CUTE_planner) on gbplanner3; all of it runs only with cute_enable.
++void Rrg::traversabilityCallback(const grid_map_msgs::GridMap& msg) {
++  try {
++    grid_map::GridMapRosConverter::fromMessage(msg, traversability_map_);
++    if (!traversability_map_.exists("traversability")) {
++      ROS_WARN_THROTTLE(1.0, "Traversability layer not found in received grid map.");
++      return;
++    }
++    if (!traversability_map_.exists("confidence")) {
++      ROS_WARN_THROTTLE(1.0, "Confidence layer not found in received grid map.");
++      return;
++    }
++    traversability_map_ptr_ = &traversability_map_;
++  } catch (const std::exception& e) {
++    ROS_ERROR("Failed to convert grid map message: %s", e.what());
++  }
++}
++
++void Rrg::cuteOdometryUpdate(const StateVec& state) {
++  if (!planning_params_.cute_enable) return;
++  ros::Time now = ros::Time::now();
++  if ((now - cute_last_visit_update_).toSec() <= planning_params_.cute_visit_period) return;
++  Eigen::Vector3d robot_pos(state[0], state[1], state[2]);
++  if (local_graph_) local_graph_->markVisited(robot_pos, planning_params_.cute_visit_radius_local);
++  if (global_graph_) global_graph_->markVisited(robot_pos, planning_params_.cute_visit_radius_global);
++  cute_last_visit_update_ = now;
++}
++
++bool Rrg::cuteRejectByVisits(StateVec& state, double alpha) {
++  Vertex* near_v = nullptr;
++  if (global_graph_ && global_graph_->getNearestVertex(&state, &near_v) && near_v) {
++    const double keep_p = std::exp(-alpha * static_cast<double>(near_v->visit_cnt));
++    if (uni01_(rng_) > keep_p) return true;
++  }
++  return false;
++}
++
++bool Rrg::cuteFootprintTraversable(double x, double y, double max_cost) {
++  // CUTE dereferences the map unconditionally; without a map yet, reject the sample.
++  if (!traversability_map_ptr_) return false;
++  grid_map::GridMap& m = *traversability_map_ptr_;
++  grid_map::Index idx;
++  grid_map::Position p_base(x, y);
++  if (!m.getIndex(p_base, idx) || !m.isValid(idx, "traversability")) return false;
++  float trav0 = m.at("traversability", idx);
++  if (std::isnan(trav0) || trav0 > max_cost) return false;
++  const double radius = std::sqrt(std::pow(planning_params_.cute_footprint_length, 2) +
++                                  std::pow(planning_params_.cute_footprint_width, 2)) / 2;
++  const double cell = m.getResolution();
++  const int rc = std::ceil(radius / cell);
++  for (int i = -rc; i <= rc; ++i) {
++    for (int j = -rc; j <= rc; ++j) {
++      if (std::sqrt(i * i + j * j) * cell > radius) continue;
++      grid_map::Position p(x + i * cell, y + j * cell);
++      if (!m.getIndex(p, idx) || !m.isValid(idx, "traversability")) return false;
++      float trav = m.at("traversability", idx);
++      if (std::isnan(trav) || trav > max_cost) return false;
++    }
++  }
++  return true;
++}
++
++bool Rrg::cuteEdgeBlocked(const Eigen::Vector3d& p0, const Eigen::Vector3d& p1,
++                          const Eigen::Vector3d& box_size) {
++  // Sweep the wheel footprint width (not the chassis box width) densely along the whole
++  // segment: the old 3-point check at p1 (centre, +-box_size.y/2 ~ 1 m) let edges pass
++  // 1.0-1.4 m from rocks, inside the 2.8 m Perseverance track.
++  if (!traversability_map_ptr_) return false;
++  grid_map::GridMap& m = *traversability_map_ptr_;
++  const Eigen::Vector2d a = p0.head<2>(), b = p1.head<2>();
++  const double len = (b - a).norm();
++  if (len < 1e-6) return false;
++  const Eigen::Vector2d dir2d = (b - a) / len;
++  const Eigen::Vector2d n(-dir2d.y(), dir2d.x());
++  const double half_width =
++      std::max(planning_params_.cute_footprint_width, box_size.y()) * 0.5;
++  const double step = std::max(m.getResolution(), 0.1);
++  const int na = std::max(1, static_cast<int>(std::ceil(len / step)));
++  const int nw = static_cast<int>(std::ceil(half_width / step));
++  for (int i = 1; i <= na; ++i) {  // p0 was checked as the previous segment's end
++    const Eigen::Vector2d c = a + dir2d * (len * i / na);
++    for (int j = -nw; j <= nw; ++j) {
++      const Eigen::Vector2d pt2 = c + n * std::clamp(j * step, -half_width, half_width);
++      grid_map::Index idx;
++      grid_map::Position pos(pt2.x(), pt2.y());
++      if (m.getIndex(pos, idx) && m.isValid(idx, "traversability")) {
++        float trav = m.at("traversability", idx);
++        if (!std::isnan(trav) && trav > planning_params_.cute_edge_max_cost) return true;
++      }
++    }
++  }
++  return false;
++}
++
++bool Rrg::cuteUpdateVertexConfidence(std::shared_ptr<GraphManager> graph_manager, Vertex* v) {
++  if (!traversability_map_ptr_) return false;
++  grid_map::Position pos(v->state[0], v->state[1]);
++  grid_map::Index idx;
++  if (!traversability_map_ptr_->getIndex(pos, idx)) return false;
++  if (!traversability_map_ptr_->isValid(idx, "confidence")) return false;
++  float incoming = traversability_map_ptr_->at("confidence", idx);
++  if (std::isnan(incoming)) return false;
++  if (incoming > v->confidence) {
++    v->confidence = incoming;
++    graph_manager->setVertexConfidence(v->id, incoming);
++  }
++  return true;
++}
++
++double Rrg::computePathPenalty(const std::vector<Vertex*> path) {
++  if (!traversability_map_ptr_ || !traversability_map_ptr_->exists("traversability")) {
++    ROS_ERROR("[Rrg] Traversability layer missing.");
++    return 2.3;
++  }
++  double half_track = chassisWidth / 2.0 + wheelClearance + wheelWidth / 2.0;
++  std::vector<Eigen::Vector2d> wheel_offsets = {{frontWheelX, +half_track}, {frontWheelX, -half_track},
++                                                {backWheelX, +half_track}, {backWheelX, -half_track}};
++  const double kMaxTraversability = 0.5;
++  std::vector<double> vertex_vals;
++  grid_map::Index idx;
++  for (Vertex* v : path) {
++    if (!v) continue;
++    Eigen::Vector2d base(v->state[0], v->state[1]);
++    std::vector<float> samples;
++    {
++      grid_map::Position p(base.x(), base.y());
++      if (traversability_map_ptr_->getIndex(p, idx) && traversability_map_ptr_->isValid(idx, "traversability")) {
++        float trav = traversability_map_ptr_->at("traversability", idx);
++        if (!std::isnan(trav)) {
++          if (trav > kMaxTraversability) return 2.3;
++          samples.push_back(trav);
++        }
++      }
++    }
++    for (auto& off : wheel_offsets) {
++      grid_map::Position p(base.x() + off.x(), base.y() + off.y());
++      if (!traversability_map_ptr_->getIndex(p, idx)) continue;
++      if (!traversability_map_ptr_->isValid(idx, "traversability")) continue;
++      float trav = traversability_map_ptr_->at("traversability", idx);
++      if (std::isnan(trav)) continue;
++      if (trav > kMaxTraversability) return 2.3;
++      samples.push_back(trav);
++    }
++    if (samples.empty()) {
++      vertex_vals.push_back(1.0);
++    } else {
++      double wsum = 0.0, wtot = 0.0;
++      for (float t : samples) { wsum += t * t; wtot += t; }
++      vertex_vals.push_back(wsum / wtot);
++    }
++  }
++  if (vertex_vals.empty()) return 1.0;
++  double sum = 0.0;
++  for (double val : vertex_vals) sum += val;
++  return sum / static_cast<double>(vertex_vals.size());
++}
++
++double Rrg::computeConfidenceGain(const std::vector<Vertex*> path, float threshold) {
++  // As in CUTE: the result is the exponential gain of the last low-confidence vertex,
++  // reset to 1 by any later vertex at or above the threshold.
++  const double betaGain = planning_params_.cute_conf_beta;
++  double max_gain = 0.0;
++  for (Vertex* v : path) {
++    if (!v) continue;
++    float conf = local_graph_->getVertexConfidence(v->id);
++    if (!std::isnan(conf) && conf <= threshold && conf > 0) {
++      double gain = std::exp(betaGain * (threshold - conf));
++      max_gain = std::max(max_gain, gain);
++      ROS_WARN_COND(global_verbosity >= Verbosity::DEBUG, "Low confidence (%f), traversable: exploratory motion.", conf);
++    } else {
++      max_gain = 1.0;
++    }
++  }
++  return max_gain;
++}
++
+ void Rrg::eleMapCallback(const grid_map_msgs::GridMap& msg)
+ {
+   grid_map::GridMapRosConverter::fromMessage(msg, ele_map_);
+diff --git a/map_manager/include/map_manager/map_manager_voxblox_impl.h b/map_manager/include/map_manager/map_manager_voxblox_impl.h
+index 94e02af..34fa230 100644
+--- a/map_manager/include/map_manager/map_manager_voxblox_impl.h
++++ b/map_manager/include/map_manager/map_manager_voxblox_impl.h
+@@ -233,6 +233,8 @@ class MapManagerVoxblox {
+   // multiplier of a single voxel size to consider as a distance metric for
+   // occupancy threshold
+   float occupancy_distance_voxelsize_factor_;
++  // Share of unknown voxels a box check tolerates before reporting kUnknown (0 = any unknown voxel).
++  float box_unknown_ratio_max_ = 0.0F;
+ 
+   // Separate object to setup because tsdf_server_ has
+   // protected tsdf_integrator_, otherwise could use getConfig()
+diff --git a/map_manager/src/voxblox/voxblox_common_impl.cpp b/map_manager/src/voxblox/voxblox_common_impl.cpp
+index cfd48c9..8783bca 100644
+--- a/map_manager/src/voxblox/voxblox_common_impl.cpp
++++ b/map_manager/src/voxblox/voxblox_common_impl.cpp
+@@ -32,6 +32,8 @@ MapManagerVoxblox<SDFServerType, SDFVoxelType>::MapManagerVoxblox(
+                   occupancy_distance_voxelsize_factor_);
+   }
+ 
++  nh_private.getParam("box_unknown_ratio_max", box_unknown_ratio_max_);
++
+   // Setup E/TsdfIntegratorBase::Config and object separately (also called in
+   // e/tsdf_server_ ctor)
+   tsdf_integrator_config_ =
+@@ -275,6 +277,9 @@ VoxelStatus MapManagerVoxblox<SDFServerType, SDFVoxelType>::getBoxStatusInVoxels
+ 
+   const float distance_thres =
+       occupancy_distance_voxelsize_factor_ * sdf_layer_->voxel_size() + 1e-6;
++  // With a tolerance, keep scanning (occupied still wins) and decide on the unknown share at the end.
++  const bool tolerate = stop_at_unknown_voxel && box_unknown_ratio_max_ > 0.0F;
++  int n_total = 0, n_unknown = 0;
+   voxblox::LongIndex voxel_index = box_center;
+   for (voxel_index.x() = box_center.x() - box_voxels.x() / 2;
+        voxel_index.x() < box_center.x() + std::ceil(box_voxels.x() / 2.0);
+@@ -286,8 +291,10 @@ VoxelStatus MapManagerVoxblox<SDFServerType, SDFVoxelType>::getBoxStatusInVoxels
+            voxel_index.z() < box_center.z() + std::ceil(box_voxels.z() / 2.0);
+            voxel_index.z()++) {
+         SDFVoxelType* voxel = sdf_layer_->getVoxelPtrByGlobalIndex(voxel_index);
++        ++n_total;
+         if (checkUnknownStatus(voxel)) {
+-          if (stop_at_unknown_voxel) {
++          ++n_unknown;
++          if (stop_at_unknown_voxel && !tolerate) {
+             return VoxelStatus::kUnknown;
+           }
+           current_status = VoxelStatus::kUnknown;
+@@ -297,6 +304,10 @@ VoxelStatus MapManagerVoxblox<SDFServerType, SDFVoxelType>::getBoxStatusInVoxels
+       }
+     }
+   }
++  if (tolerate) {
++    return n_unknown > box_unknown_ratio_max_ * n_total ? VoxelStatus::kUnknown
++                                                        : VoxelStatus::kFree;
++  }
+   return current_status;
+ }
+ 
+diff --git a/planner_common/include/planner_common/graph_base.h b/planner_common/include/planner_common/graph_base.h
+index b1465ae..91577bb 100644
+--- a/planner_common/include/planner_common/graph_base.h
++++ b/planner_common/include/planner_common/graph_base.h
+@@ -182,6 +182,7 @@ struct Vertex {
+     is_checked = false;
+     dm = 0;
+     semantic_class.value = planner_semantic_msgs::SemanticClass::kNone;
++    confidence = 0.0f;
+   }
+ 
+   // Unique id for each vertex (root: 0, others: positive number).
+@@ -209,6 +210,9 @@ struct Vertex {
+   bool is_checked;
+   // Semantic
+   planner_semantic_msgs::SemanticClass semantic_class;
++  // CUTE-Planner: traversability confidence at the vertex and how often the robot passed near it.
++  float confidence;
++  int visit_cnt = 0;
+   // Edge map
+   std::vector<int> neighbors;
+ };
+diff --git a/planner_common/include/planner_common/graph_manager.h b/planner_common/include/planner_common/graph_manager.h
+index d69aece..01a9549 100644
+--- a/planner_common/include/planner_common/graph_manager.h
++++ b/planner_common/include/planner_common/graph_manager.h
+@@ -73,6 +73,11 @@ class GraphManager {
+   void saveGraph(const std::string& path);
+   void loadGraph(const std::string& path);
+ 
++  // CUTE-Planner: per-vertex confidence and visit counting.
++  void setVertexConfidence(int id, float confidence);
++  float getVertexConfidence(int id);
++  void markVisited(const Eigen::Vector3d& robot_pos, const float radius);
++
+   // A wrapper on top of Boost Graph Lib.
+   // Maintain a simple graph with IDs and weights.
+   std::shared_ptr<Graph> graph_;
+diff --git a/planner_common/include/planner_common/params.h b/planner_common/include/planner_common/params.h
+index b21ff18..6f3ecb4 100644
+--- a/planner_common/include/planner_common/params.h
++++ b/planner_common/include/planner_common/params.h
+@@ -369,6 +369,21 @@ struct PlanningParams {
+   double active_homing_update_radius;
+   int max_num_low_gain_iters;
+   bool freespace_cloud_enable;
++  // CUTE-Planner (Confidence-aware Uneven Terrain Exploration). cute_enable false = upstream gbplanner3.
++  bool cute_enable;
++  std::string cute_travel_map_topic;   // grid map with 'traversability' (cost, lower is better) and 'confidence'
++  double cute_sample_max_cost;         // sampleVertex(): reject if any footprint cell cost exceeds this
++  double cute_sample_max_cost_adaptive;// same for the adaptive sampler
++  double cute_visit_alpha;             // keep a sample with p = exp(-alpha * visits of nearest global vertex)
++  double cute_visit_alpha_adaptive;
++  double cute_edge_max_cost;           // edge rejected if centre or +-half box width exceeds this
++  double cute_footprint_length;        // footprint for the sample check (circle of half the diagonal)
++  double cute_footprint_width;
++  double cute_conf_threshold;          // path gain x exp(beta (thr - conf)) for low-confidence vertices
++  double cute_conf_beta;
++  double cute_visit_period;            // [s] between visit-count updates from odometry
++  double cute_visit_radius_local;
++  double cute_visit_radius_global;
+ 
+   bool loadParams(std::string ns);
+   void setPlanningMode(PlanningModeType pmode);
+diff --git a/planner_common/src/graph_manager.cpp b/planner_common/src/graph_manager.cpp
+index 18ae4cc..65625a0 100644
+--- a/planner_common/src/graph_manager.cpp
++++ b/planner_common/src/graph_manager.cpp
+@@ -453,3 +453,24 @@ void GraphManager::loadGraph(const std::string& path) {
+   ROS_INFO_COND(global_verbosity >= Verbosity::INFO, "Load the graph with [%d] vertices and [%d] edges from a file: %s",
+            getNumVertices(), getNumEdges(), path.c_str());
+ }
++
++// CUTE-Planner: count a visit for every vertex within radius of the robot (capped at 10).
++void GraphManager::markVisited(const Eigen::Vector3d& robot_pos, const float radius) {
++  StateVec query;
++  query << robot_pos[0], robot_pos[1], robot_pos[2], 0.0;
++  std::vector<Vertex*> near;
++  if (!getNearestVertices(&query, radius, &near)) return;
++  for (auto* v : near)
++    if (v->visit_cnt < 10) v->visit_cnt++;
++}
++
++void GraphManager::setVertexConfidence(int id, float confidence) {
++  auto it = vertices_map_.find(id);
++  if (it != vertices_map_.end()) it->second->confidence = confidence;
++}
++
++float GraphManager::getVertexConfidence(int id) {
++  auto it = vertices_map_.find(id);
++  if (it != vertices_map_.end()) return it->second->confidence;
++  return -1.0f;
++}
+diff --git a/planner_common/src/params.cpp b/planner_common/src/params.cpp
+index 5359e28..dcbd804 100644
+--- a/planner_common/src/params.cpp
++++ b/planner_common/src/params.cpp
+@@ -1447,6 +1447,26 @@ bool PlanningParams::loadParams(std::string ns) {
+     ROSPARAM_WARN(param_name, freespace_cloud_enable);
+   }
+ 
++  // CUTE-Planner parameters; defaults are CUTE's hard-coded values, used only with cute_enable.
++  auto cute_d = [&](const char* n, double& v, double d) {
++    if (!ros::param::get(ns + "/" + n, v)) v = d;
++  };
++  if (!ros::param::get(ns + "/cute_enable", cute_enable)) cute_enable = false;
++  if (!ros::param::get(ns + "/cute_travel_map_topic", cute_travel_map_topic))
++    cute_travel_map_topic = "/travel_map";
++  cute_d("cute_sample_max_cost", cute_sample_max_cost, 0.4);
++  cute_d("cute_sample_max_cost_adaptive", cute_sample_max_cost_adaptive, 0.3);
++  cute_d("cute_visit_alpha", cute_visit_alpha, 0.2);
++  cute_d("cute_visit_alpha_adaptive", cute_visit_alpha_adaptive, 0.4);
++  cute_d("cute_edge_max_cost", cute_edge_max_cost, 0.3);
++  cute_d("cute_footprint_length", cute_footprint_length, 0.605);
++  cute_d("cute_footprint_width", cute_footprint_width, 0.410);
++  cute_d("cute_conf_threshold", cute_conf_threshold, 0.8);
++  cute_d("cute_conf_beta", cute_conf_beta, 20.0);
++  cute_d("cute_visit_period", cute_visit_period, 30.0);
++  cute_d("cute_visit_radius_local", cute_visit_radius_local, 3.0);
++  cute_d("cute_visit_radius_global", cute_visit_radius_global, 10.0);
++
+   param_name = ns + "/select_closest_frontier";
+   if (!ros::param::get(param_name, select_closest_frontier)) {
+     select_closest_frontier = false;

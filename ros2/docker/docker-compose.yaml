@@ -1,0 +1,16 @@
+# docker compose -f ros2/docker/docker-compose.yaml up -d --build   (from the repository root; xhost +local: for RViz)
+# NVIDIA GPU: add  -f ros2/docker/docker-compose.nvidia.yaml
+services:
+  cute:
+    build: {context: ., dockerfile: Dockerfile}
+    image: cute-planner:jazzy
+    container_name: cute-jazzy
+    environment: [DISPLAY, QT_X11_NO_MITSHM=1]
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ../..:/root/CUTE_planner        # the repository (relative to this file)
+    network_mode: host
+    ipc: host
+    privileged: true
+    stdin_open: true
+    tty: true
