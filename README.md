@@ -152,12 +152,10 @@ If you use CUTE-Planner in your research, please cite our paper: [IEEE iSpaRo 20
 
 ## Acknowledgements
 
-CUTE-Planner builds on [GBPlanner](https://github.com/ntnu-arl/gbplanner_ros) (Autonomous Robots Lab, NTNU),
-[voxblox](https://github.com/ethz-asl/voxblox) (ETH Zurich ASL) and height_mapping by Ikhyeon Cho (Korea University).
-We thank the authors for open-sourcing their work.
+CUTE-Planner builds on [GBPlanner](https://github.com/ntnu-arl/gbplanner_ros) (Autonomous Robots Lab, NTNU) and
+[voxblox](https://github.com/ethz-asl/voxblox) (ETH Zurich ASL). We thank the authors for open-sourcing their work.
 
-## License
+## Special Thanks
 
-GPL-3.0 ([`LICENSE`](LICENSE)). The fetched packages keep their own licenses: gbplanner_ros, pci_general, adaptive_obb
-(BSD-3-Clause, Autonomous Robots Lab), voxblox, minkindr, mav_comm (BSD / Apache-2.0, ETH Zurich ASL);
-height_mapping by Ikhyeon Cho (Korea University).
+- [Team-APRL](https://github.com/Team-APRL) for [MarsLab](https://github.com/kimhoyun-robotair/MarsLab), the Mars simulation used for our demos.
+- [Ikhyeon Cho](https://github.com/Ikhyeon-Cho) (Korea University) for height_mapping, on which CUTE-Planner's height mapping is built.
