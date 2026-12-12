@@ -13,7 +13,7 @@ frame_id:
   map: &map_frame "odom"
 
 height_mapper:
-  height_estimator: "KalmanFilter" # "StatMean", "KalmanFilter", "MovingAverage"
+  estimator_type: "KalmanFilter"   # ["StatMean", "KalmanFilter", "MovingAverage"]
   frame_id: *map_frame
   # map_length_x: 10.0
   # map_length_y: 10.0

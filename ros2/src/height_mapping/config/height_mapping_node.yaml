@@ -12,7 +12,7 @@ height_mapping_local:
       robot: "base_link"
       map: "odom"
     height_mapper:
-      height_estimator: "KalmanFilter"   # unused key in CUTE (the loader reads estimator_type)
+      estimator_type: "KalmanFilter"   # ["StatMean", "KalmanFilter", "MovingAverage"]
       frame_id: "odom"
       map_length_x: 20.0
       map_length_y: 20.0
