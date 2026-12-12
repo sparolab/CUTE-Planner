@@ -11,6 +11,7 @@
   <br />
   <a href="https://sparolab.github.io/research/cute_planner/"><img src="https://img.shields.io/badge/Project-Page-blue" /></a>
   <a href="https://arxiv.org/abs/2511.12984"><img src="https://img.shields.io/badge/arXiv-b33737?logo=arXiv" /></a>
+  <a href="https://ieeexplore.ieee.org/abstract/document/11436759"><img src="https://img.shields.io/badge/IEEE-iSpaRo-00629B?logo=ieee&logoColor=white" /></a>
   <a href="https://youtu.be/El7rOJfYT8E"><img src="https://img.shields.io/badge/YouTube-FF0000?logo=youtube&logoColor=white" /></a>
   <p>
     <strong>[iSpaRo 2025] CUTE-Planner: Confidence-aware Uneven Terrain Exploration Planner</strong>
@@ -134,14 +135,16 @@ ______________________________________________________________________
 
 ## Citation
 
-If you use CUTE-Planner in your research, please cite our paper: [arXiv:2511.12984](https://arxiv.org/abs/2511.12984).
+If you use CUTE-Planner in your research, please cite our paper: [IEEE iSpaRo 2025](https://ieeexplore.ieee.org/abstract/document/11436759).
 
 ```bibtex
 @inproceedings{park2025cute,
   author    = {Park, Miryeong and Cho, Dongjin and Kim, Sanghyun and Cho, Younggun},
   title     = {{CUTE-Planner}: Confidence-aware Uneven Terrain Exploration Planner},
-  booktitle = {International Conference on Space Robotics (iSpaRo)},
+  booktitle = {2025 International Conference on Space Robotics (iSpaRo)},
+  pages     = {72--78},
   year      = {2025},
+  doi       = {10.1109/iSpaRo66239.2025.11436759},
   eprint    = {2511.12984},
   archivePrefix = {arXiv},
 }
