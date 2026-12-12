@@ -10,5 +10,5 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       curl less nano tmux vim wget \
     && rm -rf /var/lib/apt/lists/*
 RUN echo "source /opt/ros/jazzy/setup.bash" >> /root/.bashrc && \
-    echo "[ -f /root/CUTE_planner/ros2/install/setup.bash ] && source /root/CUTE_planner/ros2/install/setup.bash" >> /root/.bashrc
-WORKDIR /root/CUTE_planner/ros2
+    echo "[ -f /root/CUTE-Planner/ros2/install/setup.bash ] && source /root/CUTE-Planner/ros2/install/setup.bash" >> /root/.bashrc
+WORKDIR /root/CUTE-Planner/ros2

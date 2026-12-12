@@ -40,9 +40,9 @@ Each `setup.sh` fetches the upstream sources, applies the patches and builds.
 ## ROS 2 Jazzy
 
 ```bash
-git clone https://github.com/sparolab/CUTE_planner.git && cd CUTE_planner
+git clone https://github.com/sparolab/CUTE-Planner.git && cd CUTE-Planner
 docker compose -f ros2/docker/docker-compose.yaml up -d --build      # optional; xhost +local: for RViz
-docker exec -it cute-jazzy bash                                      # the repository is at /root/CUTE_planner
+docker exec -it cute-jazzy bash                                      # the repository is at /root/CUTE-Planner
 ros2/setup.sh && source ros2/install/setup.bash
 ```
 

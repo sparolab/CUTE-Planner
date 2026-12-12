@@ -636,7 +636,7 @@ index 459ef46..a6a817c 100644
  }
  
 +// ---------------------------------------------------------------------------
-+// CUTE-Planner (sparolab/CUTE_planner) on gbplanner3; all of it runs only with cute_enable.
++// CUTE-Planner (sparolab/CUTE-Planner) on gbplanner3; all of it runs only with cute_enable.
 +void Rrg::traversabilityCallback(const grid_map_msgs::msg::GridMap& msg) {
 +  try {
 +    grid_map::GridMapRosConverter::fromMessage(msg, traversability_map_);

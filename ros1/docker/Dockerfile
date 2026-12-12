@@ -11,5 +11,5 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       curl less nano tmux vim wget \
     && rm -rf /var/lib/apt/lists/*
 RUN echo "source /opt/ros/noetic/setup.bash" >> /root/.bashrc && \
-    echo "[ -f /root/CUTE_planner/ros1/devel/setup.bash ] && source /root/CUTE_planner/ros1/devel/setup.bash" >> /root/.bashrc
-WORKDIR /root/CUTE_planner/ros1
+    echo "[ -f /root/CUTE-Planner/ros1/devel/setup.bash ] && source /root/CUTE-Planner/ros1/devel/setup.bash" >> /root/.bashrc
+WORKDIR /root/CUTE-Planner/ros1
