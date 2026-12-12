@@ -26,7 +26,8 @@ A ground robot explores uneven terrain with a planner that knows how much to tru
 - :traffic_light: **Traversability**: slope, roughness and step turn the height map into a cost map (`/travel_map`, cost and confidence).
 - :compass: **Exploration**: [GBPlanner 3](https://github.com/ntnu-arl/gbplanner_ros) samples, connects and scores paths with that cost and confidence: risky cells are never sampled or crossed, and paths through low-confidence cells earn more gain, so the robot looks again where its map is unsure.
 
-With `cute_enable: false` the planner is upstream GBPlanner 3.
+> [!NOTE]
+> With `cute_enable: false` the planner is upstream GBPlanner 3.
 
 ______________________________________________________________________
 
@@ -37,7 +38,8 @@ git clone https://github.com/sparolab/CUTE-Planner.git
 cd CUTE-Planner
 ```
 
-Each side's `setup.sh` fetches the upstream sources (submodules), applies our patches and builds.
+> [!NOTE]
+> Each side's `setup.sh` fetches the upstream sources (submodules), applies our patches and builds.
 
 ### Docker
 
@@ -53,7 +55,8 @@ docker compose -f ros2/docker/docker-compose.yaml up -d --build
 docker exec -it cute-jazzy bash
 ```
 
-NVIDIA GPU: add `-f ros{1,2}/docker/docker-compose.nvidia.yaml`.
+> [!TIP]
+> NVIDIA GPU: add `-f ros{1,2}/docker/docker-compose.nvidia.yaml`.
 
 ### From source
 
