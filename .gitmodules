@@ -1,20 +1,7 @@
 [submodule "ros1/thirdparty/gbplanner_ros"]
 	path = ros1/thirdparty/gbplanner_ros
-	url = https://github.com/ntnu-arl/gbplanner_ros.git
-	branch = gbplanner3
+	url = https://github.com/sparolab/gbplanner_ros.git
 	ignore = dirty
-[submodule "ros1/thirdparty/pci_general"]
-	path = ros1/thirdparty/pci_general
-	url = https://github.com/ntnu-arl/pci_general.git
-	branch = gbplanner3
-[submodule "ros1/thirdparty/adaptive_obb_ros"]
-	path = ros1/thirdparty/adaptive_obb_ros
-	url = https://github.com/ntnu-arl/adaptive_obb_ros.git
-	branch = gbplanner3
-[submodule "ros1/thirdparty/voxblox"]
-	path = ros1/thirdparty/voxblox
-	url = https://github.com/ntnu-arl/voxblox.git
-	branch = feature/esdf_colorization
 [submodule "ros1/thirdparty/BehaviorTree.CPP"]
 	path = ros1/thirdparty/BehaviorTree.CPP
 	url = https://github.com/ntnu-arl/BehaviorTree.CPP.git
@@ -71,21 +58,8 @@
 	branch = master
 [submodule "ros2/thirdparty/gbplanner_ros"]
 	path = ros2/thirdparty/gbplanner_ros
-	url = https://github.com/hogyun2/gbplanner_ros.git
-	branch = ros2-jazzy
+	url = https://github.com/sparolab/gbplanner_ros.git
 	ignore = dirty
-[submodule "ros2/thirdparty/pci_general"]
-	path = ros2/thirdparty/pci_general
-	url = https://github.com/hogyun2/pci_general.git
-	branch = ros2-jazzy
-[submodule "ros2/thirdparty/adaptive_obb_ros"]
-	path = ros2/thirdparty/adaptive_obb_ros
-	url = https://github.com/hogyun2/adaptive_obb_ros.git
-	branch = ros2-jazzy
-[submodule "ros2/thirdparty/voxblox"]
-	path = ros2/thirdparty/voxblox
-	url = https://github.com/hogyun2/voxblox.git
-	branch = ros2-jazzy
 [submodule "ros2/thirdparty/mav_comm"]
 	path = ros2/thirdparty/mav_comm
 	url = https://github.com/ethz-asl/mav_comm.git

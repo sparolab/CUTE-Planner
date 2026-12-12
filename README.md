@@ -112,18 +112,20 @@ ros1/                        ROS 1 Noetic (catkin)
   src/height_mapping           height mapping nodes (local, global, sensor processor, confidence)
   src/terrain_travel           heuristic_travel: height map -> /travel_map (slope, roughness, step, cost)
   patches/gbplanner_ros.patch  CUTE on GBPlanner 3 (ntnu-arl gbplanner3)
-  thirdparty/                  GBPlanner 3, PCI, adaptive OBB, voxblox, BehaviorTree.CPP, catkin helpers
+  thirdparty/                  gbplanner_ros (GBPlanner 3, PCI, adaptive OBB, voxblox; its ros1/), BehaviorTree.CPP, catkin helpers
   docker/
 ros2/                        ROS 2 Jazzy (colcon), same packages and parameters
   src/height_mapping  src/terrain_travel
   patches/                     CUTE on the GBPlanner 3 ROS 2 port; mav_msgs include path
-  thirdparty/                  GBPlanner 3 ROS 2 port (gbplanner_ros, pci_general, adaptive_obb_ros, voxblox), mav_comm
+  thirdparty/                  gbplanner_ros (the same set ported to ROS 2; its ros2/), mav_comm
   docker/
 tools/confidence_eval/       confidence statistics of saved global maps
 docs/                        parameter guide
 ```
 
-The CUTE change to GBPlanner is the same on both sides (one patch per ROS version, identical hunks).
+GBPlanner 3 comes from [sparolab/gbplanner_ros](https://github.com/sparolab/gbplanner_ros), a fork of
+[ntnu-arl/gbplanner_ros](https://github.com/ntnu-arl/gbplanner_ros) with the upstream set in `ros1/` and its ROS 2 Jazzy
+port in `ros2/`. The CUTE change to GBPlanner is the same on both sides (one patch per ROS version, identical hunks).
 
 **Branches.** `main` holds both ROS versions. [`isparo-2025`](https://github.com/sparolab/CUTE-Planner/tree/isparo-2025)
 keeps the code of the iSpaRo 2025 paper (ROS 1, GBPlanner 2).

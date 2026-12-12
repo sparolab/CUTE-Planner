@@ -6,7 +6,8 @@ ROS 2 from the node's parameters (`ros__parameters`).
 ## Planner (GBPlanner 3 + CUTE)
 
 In GBPlanner's `PlanningParams`, file `gbplanner/config/ugv/cute_smb/gbplanner_config.yaml` (added by
-`ros{1,2}/patches/gbplanner_ros.patch`, so under `ros{1,2}/thirdparty/gbplanner_ros/` after `setup.sh`).
+`ros{1,2}/patches/gbplanner_ros.patch`, so at `ros<N>/thirdparty/gbplanner_ros/ros<N>/gbplanner/config/ugv/cute_smb/`
+after `setup.sh`).
 All other keys are upstream GBPlanner 3's.
 
 | Parameter | Default | Meaning |
