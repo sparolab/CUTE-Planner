@@ -90,14 +90,12 @@ If you use CUTE-Planner in your research, please cite our paper: [IEEE iSpaRo 20
 
 ```bibtex
 @inproceedings{park2025cute,
-  author    = {Park, Miryeong and Cho, Dongjin and Kim, Sanghyun and Cho, Younggun},
-  title     = {{CUTE-Planner}: Confidence-aware Uneven Terrain Exploration Planner},
-  booktitle = {2025 International Conference on Space Robotics (iSpaRo)},
-  pages     = {72--78},
-  year      = {2025},
-  doi       = {10.1109/iSpaRo66239.2025.11436759},
-  eprint    = {2511.12984},
-  archivePrefix = {arXiv},
+  title={CUTE-Planner: Confidence-aware Uneven Terrain Exploration Planner},
+  author={Park, Miryeong and Cho, Dongjin and Kim, Sanghyun and Cho, Younggun},
+  booktitle={2025 International Conference on Space Robotics (iSpaRo)},
+  pages={72--78},
+  year={2025},
+  organization={IEEE}
 }
 ```
 
