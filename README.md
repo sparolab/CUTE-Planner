@@ -1,133 +1,112 @@
-# CUTE_planner
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo_dark.svg" />
+    <img src="assets/logo_light.svg" alt="CUTE-Planner: Confidence-aware Uneven Terrain Exploration Planner" width="560" />
+  </picture>
+  <br />
+  <a href="https://github.com/sparolab/CUTE-Planner/tree/isparo-2025"><img src="https://img.shields.io/badge/-C++-blue?logo=cplusplus" /></a>
+  <a href="#package-installation"><img src="https://img.shields.io/badge/ROS-Noetic-blue" /></a>
+  <a href="#docker"><img src="https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white" /></a>
+  <br />
+  <a href="https://sparolab.github.io/research/cute_planner/"><img src="https://img.shields.io/badge/Project-Page-blue" /></a>
+  <a href="https://arxiv.org/abs/2511.12984"><img src="https://img.shields.io/badge/arXiv-b33737?logo=arXiv" /></a>
+  <a href="https://ieeexplore.ieee.org/abstract/document/11436759"><img src="https://img.shields.io/badge/IEEE-iSpaRo-00629B?logo=ieee&logoColor=white" /></a>
+  <a href="https://youtu.be/El7rOJfYT8E"><img src="https://img.shields.io/badge/YouTube-FF0000?logo=youtube&logoColor=white" /></a>
+  <p>
+    <strong>[iSpaRo 2025] CUTE-Planner: Confidence-aware Uneven Terrain Exploration Planner</strong>
+  </p>
+</div>
 
-[CUTE-Planner: Confidence-aware Uneven Terrain Exploration Planner](https://sparolab.github.io/research/cute_planner/).
+______________________________________________________________________
 
----
+> **This branch keeps the code of the iSpaRo 2025 paper** (ROS 1 Noetic, GBPlanner 2). For current development,
+> ROS 1 and ROS 2, and GBPlanner 3, use [`main`](https://github.com/sparolab/CUTE-Planner).
 
-## 0. 시작하기 전 (중요)
+A ground robot explores uneven terrain with a planner that knows how much to trust its own map:
 
-`docker-compose up --build` 실행 전에, `docker/docker-compose.yaml` 파일의 `volumes` 경로를 **본인 PC의 실제 저장 경로에 맞게 수정**해야 함.
+- :mountain: **Height mapping**: a local height map with a per-cell **confidence**.
+- :traffic_light: **Traversability**: slope, roughness and step turn the height map into a cost map.
+- :compass: **Exploration**: [GBPlanner 2](https://github.com/ntnu-arl/gbplanner_ros) samples, connects and scores paths with that cost and confidence.
 
-아래 두 줄에서:
+______________________________________________________________________
 
-```yaml
-volumes:
-  - /home/$USER/CUTE_planner/gbplanner2_ws:/root/gbplanner2_ws
-  - /home/$USER/CUTE_planner/height_mapping:/root/height_mapping
-```
-
-* `/home/$USER/CUTE_planner/...` 부분을 **본인 로컬에 clone된 CUTE_planner의 절대경로**로 바꿔서 저장한 뒤 진행한다.
-
----
-
-## 1. Repository Clone
-
-```bash
-git clone https://github.com/sparolab/CUTE_planner.git
-cd CUTE_planner
-```
-
----
-
-## 2. Docker 환경 설정 및 실행
-
-### 2.1 Docker Compose 빌드
-
-```bash
-cd docker
-docker-compose up --build
-```
-
-### 2.2 컨테이너 실행
+## :package: Installation
 
 ```bash
-docker run -itd --privileged --gpus all --network host \
-    -e DISPLAY=$DISPLAY \
-    -v /home/$USER/CUTE_planner:/root \
-    --name cuteplanner \
-    /bin/bash
-```
-* 여기서도 절대경로를 맞춰 주어야 함.
-### 2.3 로컬 터미널에서 X11 허용
-
-```bash
-xhost +local:
+git clone -b isparo-2025 https://github.com/sparolab/CUTE-Planner.git
+cd CUTE-Planner
 ```
 
----
-
-## 3. Workspace 빌드
-
-컨테이너 내부(`/root`) 기준
-
-### 3.1 GBPlanner Workspace 빌드
+### Docker
 
 ```bash
-cd /CUTE_planner/gbplanner2_ws
-catkin build
+xhost +local:docker
+docker compose -f docker/docker-compose.yaml up -d --build      # GUI on NVIDIA: docker/docker-compose-gui-nvidia.yaml
+docker exec -it cuteplanner bash
 ```
 
-### 3.2 Height Mapping 빌드
+The compose file mounts (paths relative to it) `gbplanner2_ws/` and `height_mapping/` at `/root/gbplanner2_ws` and `/root/height_mapping`.
+
+### Build
+
+The planner and the height mapping are two catkin workspaces:
 
 ```bash
-cd /CUTE_planner/height_mapping
-catkin_make
+cd /root/gbplanner2_ws && catkin build       # GBPlanner 2 with CUTE, SMB simulator
+cd /root/height_mapping && catkin_make       # height mapping + traversability (terrain_travel)
 ```
 
----
+______________________________________________________________________
 
-## 4. 실행 방법
-
-### 4.1 Height Mapping 및 Traversability analysis 실행
+## :rocket: Run
 
 ```bash
-cd /root/height_mapping
-source devel/setup.bash
+# terminal 1: height mapping and traversability
+cd /root/height_mapping && source devel/setup.bash
 roslaunch height_mapping height_mapping.launch
-```
 
-### 4.2 GBPlanner 및 시뮬레이션 실행 (새 터미널)
-
-```bash
-cd /root/gbplanner2_ws
-source devel/setup.bash
+# terminal 2: GBPlanner and the SMB simulation
+cd /root/gbplanner2_ws && source devel/setup.bash
 roslaunch gbplanner smb_sim.launch
 ```
 
----
+Tested on Ubuntu 20.04, ROS Noetic, Gazebo, with an NVIDIA GPU (CUDA).
 
-## 5. 코드 구조
+______________________________________________________________________
 
-```text
-CUTE_planner/
-├── docker/                 # Docker / docker-compose 설정
-├── gbplanner2_ws/          # GBPlanner (Global / Local Planner)
-│   ├── src/
-│   └── ...
-├── height_mapping/         # Height Map + Traversability
-│   ├── src/
-│   └── ...
-└── README.md
+## :file_folder: Layout
+
+```
+docker/            Dockerfile and compose files (plain, GUI, GUI + NVIDIA)
+gbplanner2_ws/     GBPlanner 2 with CUTE (src/exploration), the SMB simulator (src/sim) and their dependencies
+height_mapping/    height mapping (src/height_mapping) and traversability (src/terrain_travel)
 ```
 
----
+______________________________________________________________________
 
-## 6. 실험 환경
+## Citation
 
-* **OS**: Ubuntu 20.04
-* **ROS**: Noetic
-* **GPU**: NVIDIA GPU (CUDA 지원)
-* **Simulator**: Gazebo
-* **Robot**: SMB 기반 시뮬레이션 로봇
+If you use CUTE-Planner in your research, please cite our paper: [IEEE iSpaRo 2025](https://ieeexplore.ieee.org/abstract/document/11436759).
 
----
+```bibtex
+@inproceedings{park2025cute,
+  author    = {Park, Miryeong and Cho, Dongjin and Kim, Sanghyun and Cho, Younggun},
+  title     = {{CUTE-Planner}: Confidence-aware Uneven Terrain Exploration Planner},
+  booktitle = {2025 International Conference on Space Robotics (iSpaRo)},
+  pages     = {72--78},
+  year      = {2025},
+  doi       = {10.1109/iSpaRo66239.2025.11436759},
+  eprint    = {2511.12984},
+  archivePrefix = {arXiv},
+}
+```
 
-## 7. 참고 사항
+## Acknowledgements
 
-* Height mapping과 GBPlanner는 **서로 다른 catkin workspace**로 구성되어 있음
+CUTE-Planner builds on [GBPlanner](https://github.com/ntnu-arl/gbplanner_ros) (Autonomous Robots Lab, NTNU),
+[voxblox](https://github.com/ethz-asl/voxblox) (ETH Zurich ASL) and height_mapping by Ikhyeon Cho (Korea University).
+We thank the authors for open-sourcing their work.
 
-* 실행 순서:
+## License
 
-  1. `height_mapping.launch`
-  2. `gbplanner smb_sim`
-
+GPL-3.0 ([`LICENSE`](LICENSE)). The included packages keep their own licenses.

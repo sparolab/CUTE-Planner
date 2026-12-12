@@ -11,8 +11,8 @@ services:
       - QT_X11_NO_MITSHM=1
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
-      - /home/$USER/CUTE_planner/gbplanner2_ws:/root/gbplanner2_ws
-      - /home/$USER/CUTE_planner/height_mapping:/root/height_mapping
+      - ../gbplanner2_ws:/root/gbplanner2_ws      # relative to this file
+      - ../height_mapping:/root/height_mapping
     network_mode: host
     privileged: true
     stdin_open: true
