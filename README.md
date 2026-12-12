@@ -17,7 +17,7 @@
     <strong>[iSpaRo 2025] CUTE-Planner: Confidence-aware Uneven Terrain Exploration Planner</strong>
   </p>
   <img src="assets/demo_main_crater.gif" alt="CUTE-Planner exploring Main Crater in MarsLab: third-person view with the traversability map (left), top view (right)" width="100%" />
-  <p><sub>Main Crater</sub></p>
+  <p><sub>CUTE-Planner (ROS 2) in <a href="https://kimhoyun-robotair.github.io/MarsLab/">MarsLab</a></sub></p>
 </div>
 
 ______________________________________________________________________
