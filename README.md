@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo_dark.svg" />
-    <img src="assets/logo_light.svg" alt="CUTE-Planner: Confidence-aware Uneven Terrain Exploration Planner" width="560" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo_dark.png" />
+    <img src="assets/logo_light.png" alt="CUTE-Planner: Confidence-aware Uneven Terrain Exploration Planner" width="560" />
   </picture>
   <br />
   <a href="https://github.com/sparolab/CUTE-Planner"><img src="https://img.shields.io/badge/-C++-blue?logo=cplusplus" /></a>
@@ -17,7 +17,7 @@
     <strong>[iSpaRo 2025] CUTE-Planner: Confidence-aware Uneven Terrain Exploration Planner</strong>
   </p>
   <img src="assets/demo_main_crater.gif" alt="CUTE-Planner exploring Main Crater in MarsLab: third-person view with the traversability map (left), top view (right)" width="100%" />
-  <p><sub>CUTE-Planner (ROS 2) in <a href="https://kimhoyun-robotair.github.io/MarsLab/">MarsLab</a>, Main Crater, 300 s at 24x: third-person view with the traversability map (left), top view (right).</sub></p>
+  <p><sub>CUTE-Planner (ROS 2) in <a href="https://kimhoyun-robotair.github.io/MarsLab/">MarsLab</a>, Main Crater</sub></p>
 </div>
 
 ______________________________________________________________________
