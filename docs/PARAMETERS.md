@@ -15,7 +15,8 @@ All other keys are upstream GBPlanner 3's.
 | `cute_enable` | false | all of CUTE on/off (false = upstream GBPlanner 3) |
 | `cute_travel_map_topic` | /travel_map | grid map with `traversability` (cost, lower is better) and `confidence` |
 | `cute_sample_max_cost` / `_adaptive` | 0.4 / 0.3 | cost limit of every cell under the footprint of a sample |
-| `cute_edge_max_cost` | 0.3 | cost limit along an edge (centre and both sides) |
+| `cute_edge_max_cost` | 0.3 | cost limit along an edge |
+| `cute_edge_sweep` | false | cells checked along an edge: false = CUTE's (each edge point, centre and ±half box width); true = dense sweep of max(footprint, box) width along the whole edge, for robots wider than the box |
 | `cute_footprint_length` / `_width` | 0.605 / 0.410 | robot footprint (SMB), m |
 | `cute_conf_threshold` / `cute_conf_beta` | 0.8 / 20 | gain × exp(beta (thr − conf)) for paths through low-confidence vertices |
 | `cute_visit_alpha` / `_adaptive` | 0.2 / 0.4 | keep a sample with probability exp(−alpha n), n = visits of the nearest vertex |

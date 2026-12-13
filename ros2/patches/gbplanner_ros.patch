@@ -1,9 +1,9 @@
 diff --git a/gbplanner/config/ugv/cute_smb/gbplanner_config.yaml b/gbplanner/config/ugv/cute_smb/gbplanner_config.yaml
 new file mode 100644
-index 0000000..523e9e5
+index 0000000..4780aec
 --- /dev/null
 +++ b/gbplanner/config/ugv/cute_smb/gbplanner_config.yaml
-@@ -0,0 +1,229 @@
+@@ -0,0 +1,230 @@
 +# CUTE-Planner on gbplanner3 (SMB). gbplanner3 ground config (ugv/gzc/urban_exploration) with every
 +# value from the original CUTE config (gbplanner2_ws/.../config/smb/gbplanner_config.yaml, main 14a31ee)
 +# taking precedence, plus the PlanningParams/cute_* switches (CUTE's hard-coded values).
@@ -214,6 +214,7 @@ index 0000000..523e9e5
 +  cute_visit_alpha: 0.2
 +  cute_visit_alpha_adaptive: 0.4
 +  cute_edge_max_cost: 0.3
++  cute_edge_sweep: false
 +  cute_footprint_length: 0.605
 +  cute_footprint_width: 0.41
 +  cute_conf_threshold: 0.8
@@ -356,7 +357,7 @@ index 0000000..aba6e55
 +#free_frustum_resolution: [rad(1.0*pi/180) rad(1.0*pi/180)]
 \ No newline at end of file
 diff --git a/gbplanner/include/gbplanner/rrg.h b/gbplanner/include/gbplanner/rrg.h
-index c2dfc1a..9d18688 100644
+index c2dfc1a..826b184 100644
 --- a/gbplanner/include/gbplanner/rrg.h
 +++ b/gbplanner/include/gbplanner/rrg.h
 @@ -55,6 +55,7 @@
@@ -394,7 +395,7 @@ index c2dfc1a..9d18688 100644
 +  bool cuteFootprintTraversable(double x, double y, double max_cost);
 +  // CUTE: probabilistic rejection of samples near often-visited global vertices.
 +  bool cuteRejectByVisits(StateVec& state, double alpha);
-+  // CUTE: centre and +-half box width along the edge must not exceed cute_edge_max_cost.
++  // CUTE: traversability cost along an edge must not exceed cute_edge_max_cost (cells: see cute_edge_sweep).
 +  bool cuteEdgeBlocked(const Eigen::Vector3d& p0, const Eigen::Vector3d& p1, const Eigen::Vector3d& box_size);
 +  // CUTE: raise the vertex confidence from the confidence layer; false if the layer has no value there.
 +  bool cuteUpdateVertexConfidence(std::shared_ptr<GraphManager> graph_manager, Vertex* v);
@@ -436,7 +437,7 @@ index 5f87c04..b767e11 100644
  
  void Gbplanner::robotStatusCallback(const planner_msgs::msg::RobotStatus& status) {
 diff --git a/gbplanner/src/rrg.cpp b/gbplanner/src/rrg.cpp
-index 459ef46..a6a817c 100644
+index 459ef46..8f89f31 100644
 --- a/gbplanner/src/rrg.cpp
 +++ b/gbplanner/src/rrg.cpp
 @@ -1,3 +1,4 @@
@@ -631,7 +632,7 @@ index 459ef46..a6a817c 100644
      status = planner_msgs::srv::PlannerSrv::Response::K_HOMING;
      std::vector<geometry_msgs::msg::Pose> homing_path;
      double time_elapsed = 0.0;
-@@ -9221,6 +9276,183 @@ bool Rrg::removeGeofenceCallback(planner_msgs::srv::PlannerSetPlanningMode::Requ
+@@ -9221,6 +9276,191 @@ bool Rrg::removeGeofenceCallback(planner_msgs::srv::PlannerSetPlanningMode::Requ
    return true;
  }
  
@@ -700,13 +701,28 @@ index 459ef46..a6a817c 100644
 +
 +bool Rrg::cuteEdgeBlocked(const Eigen::Vector3d& p0, const Eigen::Vector3d& p1,
 +                          const Eigen::Vector3d& box_size) {
-+  // Sweep the wheel footprint width (not the chassis box width) densely along the whole
-+  // segment: the old 3-point check at p1 (centre, +-box_size.y/2 ~ 1 m) let edges pass
-+  // 1.0-1.4 m from rocks, inside the 2.8 m Perseverance track.
 +  if (!traversability_map_ptr_) return false;
 +  grid_map::GridMap& m = *traversability_map_ptr_;
++  auto blocked = [&](const Eigen::Vector2d& pt2) {  // cells off the map or without data pass
++    grid_map::Index idx;
++    grid_map::Position pos(pt2.x(), pt2.y());
++    if (!m.getIndex(pos, idx) || !m.isValid(idx, "traversability")) return false;
++    const float trav = m.at("traversability", idx);
++    return !std::isnan(trav) && trav > planning_params_.cute_edge_max_cost;
++  };
 +  const Eigen::Vector2d a = p0.head<2>(), b = p1.head<2>();
 +  const double len = (b - a).norm();
++  if (!planning_params_.cute_edge_sweep) {
++    // CUTE's check: the segment end p1, at the centre and +-box_size.y/2 across the edge.
++    if (blocked(b)) return true;
++    if (len < 1e-6) return false;  // no direction: only the centre (CUTE's normal is NaN here)
++    const Eigen::Vector2d n = Eigen::Vector2d(a.y() - b.y(), b.x() - a.x()) / len;
++    const double half_width = box_size.y() * 0.5;
++    return blocked(b + n * half_width) || blocked(b - n * half_width);
++  }
++  // cute_edge_sweep: the wider of the wheel footprint and the box, densely along the whole segment.
++  // For robots wider than the box: the 3-point check let edges pass 1.0-1.4 m from rocks, inside
++  // the 2.8 m Perseverance track.
 +  if (len < 1e-6) return false;
 +  const Eigen::Vector2d dir2d = (b - a) / len;
 +  const Eigen::Vector2d n(-dir2d.y(), dir2d.x());
@@ -717,15 +733,8 @@ index 459ef46..a6a817c 100644
 +  const int nw = static_cast<int>(std::ceil(half_width / step));
 +  for (int i = 1; i <= na; ++i) {  // p0 was checked as the previous segment's end
 +    const Eigen::Vector2d c = a + dir2d * (len * i / na);
-+    for (int j = -nw; j <= nw; ++j) {
-+      const Eigen::Vector2d pt2 = c + n * std::clamp(j * step, -half_width, half_width);
-+      grid_map::Index idx;
-+      grid_map::Position pos(pt2.x(), pt2.y());
-+      if (m.getIndex(pos, idx) && m.isValid(idx, "traversability")) {
-+        float trav = m.at("traversability", idx);
-+        if (!std::isnan(trav) && trav > planning_params_.cute_edge_max_cost) return true;
-+      }
-+    }
++    for (int j = -nw; j <= nw; ++j)
++      if (blocked(c + n * std::clamp(j * step, -half_width, half_width))) return true;
 +  }
 +  return false;
 +}
@@ -913,10 +922,10 @@ index c48a92f..a47c4c1 100644
    // Maintain a simple graph with IDs and weights.
    std::shared_ptr<Graph> graph_;
 diff --git a/planner_common/include/planner_common/params.h b/planner_common/include/planner_common/params.h
-index 1d45da4..d5b3ed3 100644
+index 1d45da4..ef93e21 100644
 --- a/planner_common/include/planner_common/params.h
 +++ b/planner_common/include/planner_common/params.h
-@@ -370,6 +370,21 @@ struct PlanningParams {
+@@ -370,6 +370,23 @@ struct PlanningParams {
    double active_homing_update_radius;
    int max_num_low_gain_iters;
    bool freespace_cloud_enable;
@@ -927,7 +936,9 @@ index 1d45da4..d5b3ed3 100644
 +  double cute_sample_max_cost_adaptive;// same for the adaptive sampler
 +  double cute_visit_alpha;             // keep a sample with p = exp(-alpha * visits of nearest global vertex)
 +  double cute_visit_alpha_adaptive;
-+  double cute_edge_max_cost;           // edge rejected if centre or +-half box width exceeds this
++  double cute_edge_max_cost;           // edge rejected if a checked cell exceeds this
++  bool cute_edge_sweep;                // false: CUTE's centre and +-half box width at each edge point;
++                                       // true: dense sweep of max(footprint, box) width along the edge
 +  double cute_footprint_length;        // footprint for the sample check (circle of half the diagonal)
 +  double cute_footprint_width;
 +  double cute_conf_threshold;          // path gain x exp(beta (thr - conf)) for low-confidence vertices
@@ -968,10 +979,10 @@ index c70283b..c52ffcc 100644
 +  return -1.0f;
 +}
 diff --git a/planner_common/src/params.cpp b/planner_common/src/params.cpp
-index 5359e28..dcbd804 100644
+index 5359e28..909f08f 100644
 --- a/planner_common/src/params.cpp
 +++ b/planner_common/src/params.cpp
-@@ -1447,6 +1447,26 @@ bool PlanningParams::loadParams(std::string ns) {
+@@ -1447,6 +1447,27 @@ bool PlanningParams::loadParams(std::string ns) {
      ROSPARAM_WARN(param_name, freespace_cloud_enable);
    }
  
@@ -987,6 +998,7 @@ index 5359e28..dcbd804 100644
 +  cute_d("cute_visit_alpha", cute_visit_alpha, 0.2);
 +  cute_d("cute_visit_alpha_adaptive", cute_visit_alpha_adaptive, 0.4);
 +  cute_d("cute_edge_max_cost", cute_edge_max_cost, 0.3);
++  if (!ros::param::get(ns + "/cute_edge_sweep", cute_edge_sweep)) cute_edge_sweep = false;
 +  cute_d("cute_footprint_length", cute_footprint_length, 0.605);
 +  cute_d("cute_footprint_width", cute_footprint_width, 0.410);
 +  cute_d("cute_conf_threshold", cute_conf_threshold, 0.8);
