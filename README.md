@@ -13,11 +13,11 @@
   <a href="https://arxiv.org/abs/2511.12984"><img src="https://img.shields.io/badge/arXiv-b33737?logo=arXiv" /></a>
   <a href="https://ieeexplore.ieee.org/abstract/document/11436759"><img src="https://img.shields.io/badge/IEEE-iSpaRo-00629B?logo=ieee&logoColor=white" /></a>
   <a href="https://youtu.be/El7rOJfYT8E"><img src="https://img.shields.io/badge/YouTube-FF0000?logo=youtube&logoColor=white" /></a>
+  <img src="assets/demo_main_crater.gif" alt="CUTE-Planner exploring Main Crater in MarsLab: third-person view with the traversability map (left), top view (right)" width="100%" />
+  <p><sub>CUTE-Planner (ROS 2) in <a href="https://kimhoyun-robotair.github.io/MarsLab/">MarsLab</a></sub></p>
   <p>
     <strong>[iSpaRo 2025] CUTE-Planner: Confidence-aware Uneven Terrain Exploration Planner</strong>
   </p>
-  <img src="assets/demo_main_crater.gif" alt="CUTE-Planner exploring Main Crater in MarsLab: third-person view with the traversability map (left), top view (right)" width="100%" />
-  <p><sub>CUTE-Planner (ROS 2) in <a href="https://kimhoyun-robotair.github.io/MarsLab/">MarsLab</a></sub></p>
 </div>
 
 ______________________________________________________________________
