@@ -12,8 +12,8 @@ apply() {   # apply REPO PATCH [DIR]: once (skip if already applied); DIR = the 
 }
 apply thirdparty/gbplanner_ros "$PWD/patches/gbplanner_ros.patch" ros2   # sparolab/gbplanner_ros: ROS 2 port in ros2/
 apply thirdparty/mav_comm "$PWD/patches/mav_comm.patch"
-# only what CUTE needs from the upstream repositories
-for p in thirdparty/gbplanner_ros/ros2/{ugv_simulator,planner_gazebo_sim,gbplanner_ui,vcstool} \
+# only what CUTE needs from the upstream repositories; not the fork's ROS 1 tree
+for p in thirdparty/gbplanner_ros/ros1 thirdparty/gbplanner_ros/ros2/{ugv_simulator,planner_gazebo_sim,gbplanner_ui,vcstool} \
          thirdparty/mav_comm/{mav_comm,mav_planning_msgs,mav_state_machine_msgs,mav_system_msgs}; do
   [ -d "$p" ] && touch "$p/COLCON_IGNORE"
 done
