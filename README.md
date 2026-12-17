@@ -152,6 +152,14 @@ If you use CUTE-Planner in your research, please cite our paper: [IEEE iSpaRo 20
 }
 ```
 
+## Contributing
+
+We envision CUTE-Planner as a community-driven project and love to see it grow through contributions from the community. We would love to see your face in the list below, just open a Pull Request!
+
+<a href="https://github.com/sparolab/CUTE-Planner/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=sparolab/CUTE-Planner" />
+</a>
+
 ## Acknowledgements
 
 CUTE-Planner builds on [GBPlanner](https://github.com/ntnu-arl/gbplanner_ros) (Autonomous Robots Lab, NTNU) and
