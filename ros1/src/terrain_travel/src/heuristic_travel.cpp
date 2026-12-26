@@ -42,6 +42,10 @@ private:
   {
     grid_map::GridMap map;
     grid_map::GridMapRosConverter::fromMessage(msg, map);
+    // The map is a ring buffer: without this, the neighbours of the cells at the buffer's edge, which moves through the
+    // map as the robot walks, were read from beyond it (heights from elsewhere: closed lines every 20 m on open ground).
+    map.convertToDefaultStartIndex();
+    const auto inside = [size = map.getSize()](const grid_map::Index& i) { return (i >= 0).all() && (i < size).all(); };
 
     if (!map.exists("elevation")) {
       ROS_WARN("Elevation layer not found.");
@@ -78,7 +82,7 @@ private:
         for (int dy = -3; dy <= 3; ++dy) {
           if (dx == 0 && dy == 0) continue;
           grid_map::Index neighborIndex(index(0) + dx, index(1) + dy);
-          // if (neighborIndex(0) > 79 || neighborIndex(1) > 79 || neighborIndex(0) < 0 || neighborIndex(1) < 0) continue;
+          if (!inside(neighborIndex)) continue;
           if (!map.isValid(neighborIndex, "elevation")) continue;
           if (!map.isValid(neighborIndex, "confidence")) continue;
 
@@ -119,7 +123,7 @@ private:
         for (int dx = -slope_window_; dx <= slope_window_; ++dx)
           for (int dy = -slope_window_; dy <= slope_window_; ++dy) {
             grid_map::Index ni(index(0) + dx, index(1) + dy);
-            if (!map.isValid(ni, "elevation") || !map.isValid(ni, "confidence")) continue;
+            if (!inside(ni) || !map.isValid(ni, "elevation") || !map.isValid(ni, "confidence")) continue;
             grid_map::Position pos;
             map.getPosition(ni, pos);
             wide.emplace_back(pos.x(), pos.y(), map.at("elevation", ni));
