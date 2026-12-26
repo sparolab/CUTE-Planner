@@ -110,10 +110,10 @@ void HeightMappingNode::lidarScanCallback(const sensor_msgs::PointCloud2Ptr &msg
         << "Use LiDAR scans for height mapping... \033[0m\n";
   }
 
-  // 1. Get transform matrix using tf tree
+  // 1. Get transform matrix using tf tree (the robot's pose at the scan's own time, not the latest)
   geometry_msgs::TransformStamped lidar2base, base2map;
   if (!tf_.lookupTransform(frame_ids::ROBOT_BASE, frame_ids::sensor::LIDAR, lidar2base) ||
-      !tf_.lookupTransform(frame_ids::MAP, frame_ids::ROBOT_BASE, base2map))
+      !tf_.lookupTransformAt(frame_ids::MAP, frame_ids::ROBOT_BASE, msg->header.stamp, base2map))
     return;
 
   // 2. Convert ROS msg to PCL data
@@ -172,7 +172,7 @@ void HeightMappingNode::rgbdScanCallback(const sensor_msgs::PointCloud2Ptr &msg)
   frame_ids::sensor::RGBD = msg->header.frame_id;
   geometry_msgs::TransformStamped camera2base, base2map;
   if (!tf_.lookupTransform(frame_ids::ROBOT_BASE, frame_ids::sensor::RGBD, camera2base) ||
-      !tf_.lookupTransform(frame_ids::MAP, frame_ids::ROBOT_BASE, base2map))
+      !tf_.lookupTransformAt(frame_ids::MAP, frame_ids::ROBOT_BASE, msg->header.stamp, base2map))
     return;
 
   // Prepare pointcloud

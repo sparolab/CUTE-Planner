@@ -89,8 +89,10 @@ private:
                 << "Use LiDAR scans for height mapping... \033[0m\n";
     }
     geometry_msgs::msg::TransformStamped lidar2base, base2map;
+    // The pose of the scan's own time: an estimator that works on the scan first publishes it later than the scan comes,
+    // so the latest one belongs to the scan before (a walking humanoid turns 2 deg in that time).
     if (!tf_.lookupTransform(frame_ids::ROBOT_BASE, frame_ids::sensor::LIDAR, lidar2base) ||
-        !tf_.lookupTransform(frame_ids::MAP, frame_ids::ROBOT_BASE, base2map))
+        !tf_.lookupTransformAt(frame_ids::MAP, frame_ids::ROBOT_BASE, msg->header.stamp, base2map))
       return;
 
     auto scan_raw = std::make_shared<pcl::PointCloud<Laser>>();
@@ -124,7 +126,7 @@ private:
     frame_ids::sensor::RGBD = msg->header.frame_id;
     geometry_msgs::msg::TransformStamped camera2base, base2map;
     if (!tf_.lookupTransform(frame_ids::ROBOT_BASE, frame_ids::sensor::RGBD, camera2base) ||
-        !tf_.lookupTransform(frame_ids::MAP, frame_ids::ROBOT_BASE, base2map))
+        !tf_.lookupTransformAt(frame_ids::MAP, frame_ids::ROBOT_BASE, msg->header.stamp, base2map))
       return;
     auto scan_raw = std::make_shared<pcl::PointCloud<Color>>();
     pcl::fromROSMsg(*msg, *scan_raw);

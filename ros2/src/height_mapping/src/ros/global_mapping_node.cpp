@@ -111,7 +111,7 @@ private:
     }
     geometry_msgs::msg::TransformStamped lidar2base, base2map;
     if (!lookup(frame_ids::ROBOT_BASE, frame_ids::sensor::LIDAR, lidar2base) ||
-        !lookup(frame_ids::MAP, frame_ids::ROBOT_BASE, base2map))
+        !tf_.lookupTransformAt(frame_ids::MAP, frame_ids::ROBOT_BASE, msg->header.stamp, base2map, 0.5))
       return;
     auto scan_raw = std::make_shared<pcl::PointCloud<Laser>>();
     pcl::fromROSMsg(*msg, *scan_raw);
@@ -137,7 +137,7 @@ private:
     }
     geometry_msgs::msg::TransformStamped camera2base, base2map;
     if (!lookup(frame_ids::ROBOT_BASE, frame_ids::sensor::RGBD, camera2base) ||
-        !lookup(frame_ids::MAP, frame_ids::ROBOT_BASE, base2map))
+        !tf_.lookupTransformAt(frame_ids::MAP, frame_ids::ROBOT_BASE, msg->header.stamp, base2map, 0.5))
       return;
     auto scan_raw = std::make_shared<pcl::PointCloud<Color>>();
     pcl::fromROSMsg(*msg, *scan_raw);

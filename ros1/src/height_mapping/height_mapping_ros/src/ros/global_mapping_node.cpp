@@ -117,7 +117,7 @@
        ros::Time(0), ros::Duration(0.5));
      base2map = tf_buffer_.lookupTransform(
        frame_ids::MAP, frame_ids::ROBOT_BASE,
-       ros::Time(0), ros::Duration(0.5));
+       msg->header.stamp - ros::Duration(0.001), ros::Duration(0.5));
    } catch (const tf2::TransformException& ex) {
      ROS_WARN_THROTTLE(5.0, "TF lookup failed: %s", ex.what());
      return;
@@ -163,7 +163,7 @@
         ros::Time(0), ros::Duration(0.5));
       base2map = tf_buffer_.lookupTransform(
         frame_ids::MAP, frame_ids::ROBOT_BASE,
-        ros::Time(0), ros::Duration(0.5));
+        msg->header.stamp - ros::Duration(0.001), ros::Duration(0.5));
     } catch (const tf2::TransformException& ex) {
       ROS_WARN_THROTTLE(5.0, "TF lookup failed: %s", ex.what());
       return;

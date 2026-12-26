@@ -6,6 +6,7 @@
 #include <tf2_ros/transform_listener.h>
 #include <tf2/LinearMath/Transform.h>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
+#include <builtin_interfaces/msg/time.hpp>
 #include <geometry_msgs/msg/transform_stamped.hpp>
 
 class TransformOps {
@@ -31,6 +32,24 @@ public:
       return false;
     }
   }
+  // Transform at the time of a measurement, waiting up to timeout for it. 1 ms earlier: an estimator's stamps can be a
+  // rounding error before the scan's, and that pose would then only count together with the next one.
+  bool lookupTransformAt(const std::string &target_frame,
+                         const std::string &source_frame,
+                         const builtin_interfaces::msg::Time &stamp,
+                         geometry_msgs::msg::TransformStamped &transform,
+                         double timeout = 0.3) {
+    try {
+      transform = tf_buffer_->lookupTransform(target_frame, source_frame,
+                                              tf2_ros::fromMsg(stamp) - std::chrono::milliseconds(1),
+                                              tf2::durationFromSec(timeout));
+      return true;
+    } catch (tf2::TransformException &ex) {
+      ++missed_;
+      RCLCPP_WARN_THROTTLE(node_->get_logger(), *node_->get_clock(), 5000, "No pose for a scan (%zu dropped): %s", missed_, ex.what());
+      return false;
+    }
+  }
   tf2_ros::Buffer &buffer() { return *tf_buffer_; }
 
   static geometry_msgs::msg::TransformStamped
@@ -50,6 +69,7 @@ public:
 
 private:
   rclcpp::Node *node_{nullptr};
+  size_t missed_{0};
   std::unique_ptr<tf2_ros::Buffer> tf_buffer_;
   std::unique_ptr<tf2_ros::TransformListener> tf_listener_;
 };

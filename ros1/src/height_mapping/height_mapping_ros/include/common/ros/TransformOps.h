@@ -33,6 +33,26 @@ public:
     }
   }
 
+  // Transform at the time of a measurement, waiting up to timeout for it. An estimator that works on the scan first publishes
+  // its pose after the scan has arrived; the latest transform then belongs to the scan before. 1 ms earlier: its stamps can be
+  // a rounding error before the scan's, and that pose would then only count together with the next one.
+  bool lookupTransformAt(const std::string &target_frame,
+                         const std::string &source_frame,
+                         const ros::Time &stamp,
+                         geometry_msgs::TransformStamped &transform,
+                         const ros::Duration &timeout = ros::Duration(0.3)) {
+    const ros::Duration margin(0.001);
+    try {
+      transform = tf_buffer_.lookupTransform(target_frame, source_frame,
+                                             stamp > ros::Time(0) + margin ? stamp - margin : ros::Time(0), timeout);
+      return true;
+    } catch (tf2::TransformException &ex) {
+      ++missed_;
+      ROS_WARN_STREAM_THROTTLE(5.0, "No pose for a scan (" << missed_ << " dropped): " << ex.what());
+      return false;
+    }
+  }
+
   static geometry_msgs::TransformStamped
   multiplyTransforms(const geometry_msgs::TransformStamped &transform1,
                      const geometry_msgs::TransformStamped &transform2) {
@@ -51,6 +71,7 @@ public:
 
 private:
   ros::NodeHandle nh_;
+  size_t missed_{0};
   tf2_ros::Buffer tf_buffer_;
   tf2_ros::TransformListener tf_listener_;
 };
