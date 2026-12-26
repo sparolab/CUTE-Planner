@@ -7,6 +7,7 @@ node:
   map_publish_rate: 15.0
   remove_backward_points: true
   debug_mode: false
+  pose_timeout: 0.3   # [s] how long a scan waits for the pose of its time; without one it is dropped
 
 frame_id:
   robot: "base_link"

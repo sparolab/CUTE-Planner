@@ -4,6 +4,7 @@ node:
   map_publish_rate: 15.0
   remove_backward_points: false
   debug_mode: false
+  pose_timeout: 0.5   # [s] how long a scan waits for the pose of its time; without one it is dropped
   map_save_format: "bag"      # ["pcd", "bag"]
 
 frame_id:

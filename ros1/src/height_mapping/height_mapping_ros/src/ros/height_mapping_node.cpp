@@ -47,6 +47,7 @@ void HeightMappingNode::loadConfig(const ros::NodeHandle &nh) {
   cfg.map_publish_rate = nh.param<double>("map_publish_rate", 10.0);
   cfg.remove_backward_points = nh.param<bool>("remove_backward_points", false);
   cfg.debug_mode = nh.param<bool>("debug_mode", false);
+  cfg.pose_timeout = nh.param<double>("pose_timeout", 0.3);
 }
 
 void HeightMappingNode::initializePubSubs() {
@@ -113,7 +114,8 @@ void HeightMappingNode::lidarScanCallback(const sensor_msgs::PointCloud2Ptr &msg
   // 1. Get transform matrix using tf tree (the robot's pose at the scan's own time, not the latest)
   geometry_msgs::TransformStamped lidar2base, base2map;
   if (!tf_.lookupTransform(frame_ids::ROBOT_BASE, frame_ids::sensor::LIDAR, lidar2base) ||
-      !tf_.lookupTransformAt(frame_ids::MAP, frame_ids::ROBOT_BASE, msg->header.stamp, base2map))
+      !tf_.lookupTransformAt(frame_ids::MAP, frame_ids::ROBOT_BASE, msg->header.stamp, base2map,
+                              ros::Duration(cfg.pose_timeout)))
     return;
 
   // 2. Convert ROS msg to PCL data
@@ -172,7 +174,8 @@ void HeightMappingNode::rgbdScanCallback(const sensor_msgs::PointCloud2Ptr &msg)
   frame_ids::sensor::RGBD = msg->header.frame_id;
   geometry_msgs::TransformStamped camera2base, base2map;
   if (!tf_.lookupTransform(frame_ids::ROBOT_BASE, frame_ids::sensor::RGBD, camera2base) ||
-      !tf_.lookupTransformAt(frame_ids::MAP, frame_ids::ROBOT_BASE, msg->header.stamp, base2map))
+      !tf_.lookupTransformAt(frame_ids::MAP, frame_ids::ROBOT_BASE, msg->header.stamp, base2map,
+                              ros::Duration(cfg.pose_timeout)))
     return;
 
   // Prepare pointcloud

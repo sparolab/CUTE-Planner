@@ -33,18 +33,22 @@ public:
     }
   }
 
+  // Time to ask for the pose of a scan: 1 ms before its stamp, because an estimator's stamps can be a rounding error before the
+  // scan's, and that pose would then only count together with the next one. A cloud without a stamp gets the latest transform.
+  static ros::Time poseTime(const ros::Time &stamp) {
+    const ros::Duration margin(0.001);
+    return stamp > ros::Time(0) + margin ? stamp - margin : ros::Time(0);
+  }
+
   // Transform at the time of a measurement, waiting up to timeout for it. An estimator that works on the scan first publishes
-  // its pose after the scan has arrived; the latest transform then belongs to the scan before. 1 ms earlier: its stamps can be
-  // a rounding error before the scan's, and that pose would then only count together with the next one.
+  // its pose after the scan has arrived; the latest transform then belongs to the scan before.
   bool lookupTransformAt(const std::string &target_frame,
                          const std::string &source_frame,
                          const ros::Time &stamp,
                          geometry_msgs::TransformStamped &transform,
                          const ros::Duration &timeout = ros::Duration(0.3)) {
-    const ros::Duration margin(0.001);
     try {
-      transform = tf_buffer_.lookupTransform(target_frame, source_frame,
-                                             stamp > ros::Time(0) + margin ? stamp - margin : ros::Time(0), timeout);
+      transform = tf_buffer_.lookupTransform(target_frame, source_frame, poseTime(stamp), timeout);
       return true;
     } catch (tf2::TransformException &ex) {
       ++missed_;

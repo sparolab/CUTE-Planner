@@ -40,6 +40,7 @@ public:
     double map_publish_rate;
     bool remove_backward_points;
     bool debug_mode;
+    double pose_timeout;  // [s] how long a scan waits for the pose of its time
     std::string map_save_format;
   } cfg;
 
@@ -64,6 +65,7 @@ private:
     cfg.map_publish_rate = ros2_params::get(*this, "node.map_publish_rate", 10.0);
     cfg.remove_backward_points = ros2_params::get(*this, "node.remove_backward_points", false);
     cfg.debug_mode = ros2_params::get(*this, "node.debug_mode", false);
+    cfg.pose_timeout = ros2_params::get(*this, "node.pose_timeout", 0.5);
     cfg.map_save_format = ros2_params::get(*this, "node.map_save_format", "bag");
   }
 
@@ -111,7 +113,7 @@ private:
     }
     geometry_msgs::msg::TransformStamped lidar2base, base2map;
     if (!lookup(frame_ids::ROBOT_BASE, frame_ids::sensor::LIDAR, lidar2base) ||
-        !tf_.lookupTransformAt(frame_ids::MAP, frame_ids::ROBOT_BASE, msg->header.stamp, base2map, 0.5))
+        !tf_.lookupTransformAt(frame_ids::MAP, frame_ids::ROBOT_BASE, msg->header.stamp, base2map, cfg.pose_timeout))
       return;
     auto scan_raw = std::make_shared<pcl::PointCloud<Laser>>();
     pcl::fromROSMsg(*msg, *scan_raw);
@@ -137,7 +139,7 @@ private:
     }
     geometry_msgs::msg::TransformStamped camera2base, base2map;
     if (!lookup(frame_ids::ROBOT_BASE, frame_ids::sensor::RGBD, camera2base) ||
-        !tf_.lookupTransformAt(frame_ids::MAP, frame_ids::ROBOT_BASE, msg->header.stamp, base2map, 0.5))
+        !tf_.lookupTransformAt(frame_ids::MAP, frame_ids::ROBOT_BASE, msg->header.stamp, base2map, cfg.pose_timeout))
       return;
     auto scan_raw = std::make_shared<pcl::PointCloud<Color>>();
     pcl::fromROSMsg(*msg, *scan_raw);

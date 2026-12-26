@@ -24,6 +24,7 @@ public:
     double map_publish_rate;
     bool remove_backward_points;
     bool debug_mode;
+    double pose_timeout;  // [s] how long a scan waits for the pose of its time
   } cfg;
 
   HeightMappingNode();

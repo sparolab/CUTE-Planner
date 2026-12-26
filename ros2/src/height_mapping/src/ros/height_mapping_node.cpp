@@ -24,6 +24,7 @@ public:
     double map_publish_rate;
     bool remove_backward_points;
     bool debug_mode;
+    double pose_timeout;  // [s] how long a scan waits for the pose of its time
   } cfg;
 
   explicit HeightMappingNode(const rclcpp::NodeOptions &options = rclcpp::NodeOptions())
@@ -46,6 +47,7 @@ private:
     cfg.map_publish_rate = ros2_params::get(*this, "node.map_publish_rate", 10.0);
     cfg.remove_backward_points = ros2_params::get(*this, "node.remove_backward_points", false);
     cfg.debug_mode = ros2_params::get(*this, "node.debug_mode", false);
+    cfg.pose_timeout = ros2_params::get(*this, "node.pose_timeout", 0.3);
   }
 
   void initializePubSubs() {
@@ -92,7 +94,7 @@ private:
     // The pose of the scan's own time: an estimator that works on the scan first publishes it later than the scan comes,
     // so the latest one belongs to the scan before (a walking humanoid turns 2 deg in that time).
     if (!tf_.lookupTransform(frame_ids::ROBOT_BASE, frame_ids::sensor::LIDAR, lidar2base) ||
-        !tf_.lookupTransformAt(frame_ids::MAP, frame_ids::ROBOT_BASE, msg->header.stamp, base2map))
+        !tf_.lookupTransformAt(frame_ids::MAP, frame_ids::ROBOT_BASE, msg->header.stamp, base2map, cfg.pose_timeout))
       return;
 
     auto scan_raw = std::make_shared<pcl::PointCloud<Laser>>();
@@ -126,7 +128,7 @@ private:
     frame_ids::sensor::RGBD = msg->header.frame_id;
     geometry_msgs::msg::TransformStamped camera2base, base2map;
     if (!tf_.lookupTransform(frame_ids::ROBOT_BASE, frame_ids::sensor::RGBD, camera2base) ||
-        !tf_.lookupTransformAt(frame_ids::MAP, frame_ids::ROBOT_BASE, msg->header.stamp, base2map))
+        !tf_.lookupTransformAt(frame_ids::MAP, frame_ids::ROBOT_BASE, msg->header.stamp, base2map, cfg.pose_timeout))
       return;
     auto scan_raw = std::make_shared<pcl::PointCloud<Color>>();
     pcl::fromROSMsg(*msg, *scan_raw);

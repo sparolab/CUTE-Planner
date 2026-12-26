@@ -60,6 +60,7 @@
    cfg.map_publish_rate = nh.param<double>("map_publish_rate", 10.0);
    cfg.remove_backward_points = nh.param<bool>("remove_backward_points", false);
    cfg.debug_mode = nh.param<bool>("debug_mode", false);
+   cfg.pose_timeout = nh.param<double>("pose_timeout", 0.5);
    cfg.map_save_format = nh.param<std::string>("map_save_format", "bag");
  }
  
@@ -117,7 +118,7 @@
        ros::Time(0), ros::Duration(0.5));
      base2map = tf_buffer_.lookupTransform(
        frame_ids::MAP, frame_ids::ROBOT_BASE,
-       msg->header.stamp - ros::Duration(0.001), ros::Duration(0.5));
+       TransformOps::poseTime(msg->header.stamp), ros::Duration(cfg.pose_timeout));
    } catch (const tf2::TransformException& ex) {
      ROS_WARN_THROTTLE(5.0, "TF lookup failed: %s", ex.what());
      return;
@@ -163,7 +164,7 @@
         ros::Time(0), ros::Duration(0.5));
       base2map = tf_buffer_.lookupTransform(
         frame_ids::MAP, frame_ids::ROBOT_BASE,
-        msg->header.stamp - ros::Duration(0.001), ros::Duration(0.5));
+        TransformOps::poseTime(msg->header.stamp), ros::Duration(cfg.pose_timeout));
     } catch (const tf2::TransformException& ex) {
       ROS_WARN_THROTTLE(5.0, "TF lookup failed: %s", ex.what());
       return;
