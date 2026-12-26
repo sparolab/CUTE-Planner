@@ -38,7 +38,7 @@ public:
                          const std::string &source_frame,
                          const builtin_interfaces::msg::Time &stamp,
                          geometry_msgs::msg::TransformStamped &transform,
-                         double timeout = 0.3) {
+                         double timeout = 0.5) {
     const auto t = tf2_ros::fromMsg(stamp).time_since_epoch();   // a cloud without a stamp gets the latest transform
     const std::chrono::nanoseconds margin(1000000);
     try {

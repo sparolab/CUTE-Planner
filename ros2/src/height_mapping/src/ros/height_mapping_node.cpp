@@ -47,7 +47,7 @@ private:
     cfg.map_publish_rate = ros2_params::get(*this, "node.map_publish_rate", 10.0);
     cfg.remove_backward_points = ros2_params::get(*this, "node.remove_backward_points", false);
     cfg.debug_mode = ros2_params::get(*this, "node.debug_mode", false);
-    cfg.pose_timeout = ros2_params::get(*this, "node.pose_timeout", 0.3);
+    cfg.pose_timeout = ros2_params::get(*this, "node.pose_timeout", 0.5);
   }
 
   void initializePubSubs() {

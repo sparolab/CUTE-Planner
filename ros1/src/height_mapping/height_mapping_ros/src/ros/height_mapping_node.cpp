@@ -47,7 +47,7 @@ void HeightMappingNode::loadConfig(const ros::NodeHandle &nh) {
   cfg.map_publish_rate = nh.param<double>("map_publish_rate", 10.0);
   cfg.remove_backward_points = nh.param<bool>("remove_backward_points", false);
   cfg.debug_mode = nh.param<bool>("debug_mode", false);
-  cfg.pose_timeout = nh.param<double>("pose_timeout", 0.3);
+  cfg.pose_timeout = nh.param<double>("pose_timeout", 0.5);
 }
 
 void HeightMappingNode::initializePubSubs() {

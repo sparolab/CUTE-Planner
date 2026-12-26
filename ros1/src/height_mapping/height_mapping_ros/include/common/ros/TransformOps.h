@@ -46,7 +46,7 @@ public:
                          const std::string &source_frame,
                          const ros::Time &stamp,
                          geometry_msgs::TransformStamped &transform,
-                         const ros::Duration &timeout = ros::Duration(0.3)) {
+                         const ros::Duration &timeout = ros::Duration(0.5)) {
     try {
       transform = tf_buffer_.lookupTransform(target_frame, source_frame, poseTime(stamp), timeout);
       return true;
