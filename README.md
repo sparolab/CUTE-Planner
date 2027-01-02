@@ -94,8 +94,7 @@ rosservice call /planner_control_interface/std_srvs/automatic_planning
 
 ### ROS 2 (Jazzy)
 
-This example requires odometry on `/odometry` and point-cloud data on `/velodyne_points`. The launch file enables
-simulated time by default (`use_sim_time:=true`), so timestamps on `/clock` must advance.
+Needs odometry, a point cloud, the TF `odom` → `base_link`, and `/clock` (or `use_sim_time:=false`).
 
 ```bash
 ros2 launch height_mapping cute_planner.launch.py config_folder:=ugv/cute_smb \
